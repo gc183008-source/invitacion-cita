@@ -2101,39 +2101,162 @@
       playTone(base * 1.25, 0.55, 0.022, "triangle", 0.07);
     }
 
-    // Dreamy original bolero-inspired piano arpeggio progression (Fmaj7 - Dm7 - Gm7 - C9)
-    const BOLERO_PROGRESSION = [
-      { bass: 174.61, chord: [261.63, 329.63, 349.23, 440.00], melody: [523.25, 587.33, 523.25, 440.00] },
-      { bass: 146.83, chord: [220.00, 261.63, 329.63, 349.23], melody: [440.00, 523.25, 440.00, 392.00] },
-      { bass: 196.00, chord: [233.08, 293.66, 349.23, 392.00], melody: [466.16, 440.00, 392.00, 349.23] },
-      { bass: 130.81, chord: [233.08, 293.66, 329.63, 392.00], melody: [392.00, 440.00, 466.16, 523.25] },
-    ];
+    // Four distinct original piano arrangements (unique key, tempo, voicings & melody per button)
+    const PIANO_ARRANGEMENTS = {
+      "por-debajo": {
+        label: "Bolero íntimo · Fa mayor",
+        barMs: 2800,
+        offsets: [0.20, 0.85, 1.50, 2.15],
+        wave: "sine",
+        bars: [
+          { bass: 174.61, chord: [261.63, 329.63, 349.23, 440.00], melody: [523.25, 587.33, 523.25, 440.00] },
+          { bass: 146.83, chord: [220.00, 261.63, 329.63, 349.23], melody: [440.00, 523.25, 440.00, 392.00] },
+          { bass: 196.00, chord: [233.08, 293.66, 349.23, 392.00], melody: [466.16, 440.00, 392.00, 349.23] },
+          { bass: 130.81, chord: [233.08, 293.66, 329.63, 392.00], melody: [392.00, 440.00, 466.16, 523.25] },
+        ],
+      },
+      "la-incondicional": {
+        label: "Balada suave · Sol mayor",
+        barMs: 2350,
+        offsets: [0.08, 0.62, 1.18, 1.72],
+        wave: "triangle",
+        bars: [
+          { bass: 196.00, chord: [246.94, 293.66, 392.00, 493.88], melody: [587.33, 659.25, 783.99, 659.25] },
+          { bass: 164.81, chord: [246.94, 293.66, 329.63, 392.00], melody: [587.33, 493.88, 587.33, 659.25] },
+          { bass: 130.81, chord: [246.94, 261.63, 329.63, 392.00], melody: [523.25, 587.33, 659.25, 587.33] },
+          { bass: 146.83, chord: [220.00, 293.66, 369.99, 440.00], melody: [587.33, 523.25, 493.88, 440.00] },
+        ],
+      },
+      "sabor-a-mi": {
+        label: "Nocturno · Re menor",
+        barMs: 3000,
+        offsets: [0.24, 0.96, 1.66, 2.34],
+        wave: "sine",
+        bars: [
+          { bass: 146.83, chord: [220.00, 261.63, 349.23, 440.00], melody: [659.25, 587.33, 523.25, 440.00] },
+          { bass: 196.00, chord: [233.08, 293.66, 349.23, 466.16], melody: [587.33, 523.25, 466.16, 440.00] },
+          { bass: 130.81, chord: [233.08, 261.63, 329.63, 392.00], melody: [523.25, 466.16, 440.00, 392.00] },
+          { bass: 174.61, chord: [220.00, 261.63, 329.63, 349.23], melody: [440.00, 523.25, 587.33, 523.25] },
+        ],
+      },
+      "piano-bolero": {
+        label: "Cajita de música · Do mayor",
+        barMs: 2200,
+        offsets: [0.12, 0.56, 1.04, 1.54],
+        wave: "sine",
+        bars: [
+          { bass: 130.81, chord: [261.63, 329.63, 392.00, 493.88], melody: [659.25, 783.99, 987.77, 783.99] },
+          { bass: 220.00, chord: [261.63, 329.63, 392.00, 440.00], melody: [783.99, 659.25, 587.33, 659.25] },
+          { bass: 174.61, chord: [220.00, 261.63, 329.63, 349.23], melody: [698.46, 659.25, 587.33, 523.25] },
+          { bass: 196.00, chord: [246.94, 293.66, 349.23, 440.00], melody: [587.33, 659.25, 783.99, 739.99] },
+        ],
+      },
+    };
 
-    function schedulePianoBar() {
-      if (!state.musicPlaying || state.activeEngine !== "piano" || !state.soundOn) return;
-      const bar = BOLERO_PROGRESSION[pianoStep % BOLERO_PROGRESSION.length];
-      pianoStep++;
+    let pianoMasterGain = null;
+    let pianoActiveNodes = [];
+    let pianoSessionId = 0;
 
-      // Warm bass + soft pad
-      playTone(bar.bass, 2.75, 0.055, "sine", 0);
-      bar.chord.forEach((f, idx) => {
-        playTone(f, 2.4, 0.017, "triangle", 0.08 + idx * 0.09);
-      });
-      // Delicate melody phrase (bolero pulse)
-      const offsets = [0.22, 0.88, 1.56, 2.18];
-      bar.melody.forEach((f, idx) => {
-        playTone(f, 0.92, 0.032, "sine", offsets[idx]);
-        playTone(f * 2, 0.45, 0.008, "triangle", offsets[idx]);
-      });
-
-      pianoTimer = setTimeout(schedulePianoBar, 2850);
+    function playPianoNote(ctx, dest, freq, duration, gainPeak, type, delay) {
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(dest);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+      pianoActiveNodes.push(osc);
+      osc.onended = () => {
+        const idx = pianoActiveNodes.indexOf(osc);
+        if (idx !== -1) pianoActiveNodes.splice(idx, 1);
+        try { osc.disconnect(); gain.disconnect(); } catch {}
+      };
     }
 
-    function stopAllMusic() {
+    function stopPianoEngine() {
+      pianoSessionId++;
       if (pianoTimer) {
         clearTimeout(pianoTimer);
         pianoTimer = null;
       }
+      if (pianoMasterGain && audioCtx) {
+        const oldGain = pianoMasterGain;
+        const oldNodes = pianoActiveNodes.slice();
+        pianoMasterGain = null;
+        pianoActiveNodes = [];
+        try {
+          const now = audioCtx.currentTime;
+          oldGain.gain.cancelScheduledValues(now);
+          oldGain.gain.setValueAtTime(Math.max(0.0001, oldGain.gain.value), now);
+          oldGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+        } catch {}
+        setTimeout(() => {
+          oldNodes.forEach((n) => {
+            try { n.stop(); n.disconnect(); } catch {}
+          });
+          try { oldGain.disconnect(); } catch {}
+        }, 70);
+      } else {
+        pianoActiveNodes = [];
+      }
+    }
+
+    function schedulePianoBar(sessionId, arr) {
+      if (sessionId !== pianoSessionId || !state.musicPlaying || state.activeEngine !== "piano" || !state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx || !pianoMasterGain) return;
+
+      const bar = arr.bars[pianoStep % arr.bars.length];
+      pianoStep++;
+
+      // Warm bass + soft chord voicing
+      playPianoNote(ctx, pianoMasterGain, bar.bass, (arr.barMs / 1000) * 0.96, 0.14, "sine", 0);
+      bar.chord.forEach((f, idx) => {
+        playPianoNote(ctx, pianoMasterGain, f, (arr.barMs / 1000) * 0.85, 0.042, "triangle", 0.06 + idx * 0.08);
+      });
+      // Distinct expressive melody phrase
+      bar.melody.forEach((f, idx) => {
+        playPianoNote(ctx, pianoMasterGain, f, 0.95, 0.075, arr.wave, arr.offsets[idx]);
+        playPianoNote(ctx, pianoMasterGain, f * 2, 0.42, 0.016, "triangle", arr.offsets[idx]);
+      });
+
+      pianoTimer = setTimeout(() => schedulePianoBar(sessionId, arr), arr.barMs);
+    }
+
+    function startPianoEngine(trackId) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const arr = PIANO_ARRANGEMENTS[trackId] || PIANO_ARRANGEMENTS["por-debajo"];
+      const mySession = ++pianoSessionId;
+      pianoStep = 0;
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, ctx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.65, ctx.currentTime + 0.18);
+      master.connect(ctx.destination);
+      pianoMasterGain = master;
+
+      state.activeEngine = "piano";
+      state.musicPlaying = true;
+      syncMusicUI();
+
+      const begin = () => {
+        if (mySession === pianoSessionId) schedulePianoBar(mySession, arr);
+      };
+      if (ctx.state === "running") {
+        begin();
+      } else {
+        ctx.resume().then(begin).catch(begin);
+      }
+    }
+
+    function stopAllMusic() {
+      stopPianoEngine();
       if (!localAudio.paused) {
         localAudio.pause();
       }
@@ -2189,26 +2312,24 @@
         return;
       }
 
-      // Priority 3: Built-in romantic bolero piano melody (guaranteed instant autoplay!)
-      state.activeEngine = "piano";
-      state.musicPlaying = true;
-      pianoStep = 0;
-      getAudioCtx();
-      schedulePianoBar();
-      syncMusicUI();
+      // Priority 3: Built-in distinct romantic piano arrangement per track
+      startPianoEngine(track.id);
     }
 
     function syncMusicUI() {
       const track = getActiveTrack();
+      const arr = PIANO_ARRANGEMENTS[track.id];
       musicTitle.textContent = track.title;
-      musicArtist.textContent = track.artist;
+      musicArtist.textContent = (state.activeEngine === "piano" && arr && track.id !== "piano-bolero")
+        ? `${track.artist} · ${arr.label}`
+        : track.artist;
       ytOpenLink.href = track.youtubeUrl;
       musicCard.classList.toggle("playing", state.musicPlaying);
 
       if (state.musicPlaying) {
         musicPlayIcon.innerHTML = `<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>`;
         musicStatus.textContent = state.activeEngine === "piano"
-          ? "Sonando · Melodía de piano"
+          ? `Sonando · ${arr ? arr.label : "Piano en vivo"}`
           : "Sonando ahora";
       } else {
         musicPlayIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
@@ -2220,11 +2341,11 @@
       });
 
       if (CONFIG.musicMode === "youtube" && track.youtubeId) {
-        musicNote.textContent = "Si tu navegador pausa el video automático, toca play dentro del reproductor o elige “Melodía de piano”.";
+        musicNote.textContent = "Si tu navegador pausa el video automático, toca play dentro del reproductor o elige “Melodía piano”.";
       } else if (CONFIG.musicMode === "mp3" && CONFIG.songSrc) {
         musicNote.textContent = "Reproduciendo la canción configurada para nuestra cita.";
       } else {
-        musicNote.textContent = "En esta vista previa suena nuestra melodía de piano en vivo; el botón YouTube abre la canción oficial de Luis Miguel.";
+        musicNote.textContent = "Cada botón tiene su propio arreglo de piano en vivo; toca YouTube para escuchar la versión original de Luis Miguel.";
       }
     }
 
@@ -2238,9 +2359,12 @@
       chip.addEventListener("click", () => {
         state.activeTrackId = track.id;
         playSelectedTrack(true);
-        showToast(track.id === "piano-bolero"
-          ? "Sonando melodía romántica de piano"
-          : `Elegiste: ${track.title} — ${track.artist}`);
+        const arr = PIANO_ARRANGEMENTS[track.id];
+        if (state.activeEngine === "piano" && arr) {
+          showToast(`Piano: ${track.title} (${arr.label})`);
+        } else {
+          showToast(`Elegiste: ${track.title} — ${track.artist}`);
+        }
       });
       trackSelector.appendChild(chip);
     });
