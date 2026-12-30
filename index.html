@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Una invitación especial: elige el lugar que más se te antoje, la hora que te quede mejor y déjame encargarme del resto." />
+  <meta name="description" content="Una invitación especial: elige el lugar que más se te antoje, la hora que te quede mejor y disfruta una canción y un corazón al final." />
   <meta name="theme-color" content="#FAF6F0" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Una invitación para ti" />
-  <meta property="og:description" content="Elige el lugar, la hora que te quede mejor y comparte nuestra próxima cita." />
+  <meta property="og:description" content="Elige el lugar, la hora que te quede mejor y descubre la sorpresa musical al final." />
   <meta property="og:locale" content="es_ES" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Una invitación para ti" />
@@ -26,55 +26,59 @@
       --surface: rgba(255, 252, 248, 0.88);
       --surface-solid: #FFFCF8;
       --surface-hover: #FFFFFF;
-      --surface-soft: rgba(158, 62, 75, 0.05);
-      --border: rgba(98, 64, 56, 0.13);
-      --border-strong: rgba(158, 62, 75, 0.34);
+      --surface-soft: rgba(158, 62, 75, 0.055);
+      --border: rgba(98, 64, 56, 0.14);
+      --border-strong: rgba(158, 62, 75, 0.36);
       --ink: #2A1D1A;
       --ink-secondary: #5B4540;
       --muted: #7F6760;
       --accent: #9E3E4B;
       --accent-hover: #83303C;
-      --accent-soft: rgba(158, 62, 75, 0.10);
+      --accent-soft: rgba(158, 62, 75, 0.11);
       --accent-contrast: #FFF9F6;
       --gold: #A97E53;
       --shadow-sm: 0 2px 10px rgba(72, 42, 34, 0.05);
       --shadow-md: 0 14px 36px rgba(72, 42, 34, 0.09);
-      --shadow-lg: 0 24px 60px rgba(72, 42, 34, 0.12);
-      --mote-color: rgba(169, 126, 83, 0.35);
-      --mote-rose: rgba(158, 62, 75, 0.28);
+      --shadow-lg: 0 24px 60px rgba(72, 42, 34, 0.13);
+      --mote-color: rgba(169, 126, 83, 0.36);
+      --mote-rose: rgba(158, 62, 75, 0.30);
       --heart-core: #C44557;
       --heart-mid: #E07A85;
       --heart-gold: #D9A978;
+      --ripple-color: rgba(158, 62, 75, 0.22);
+      --ripple-light: rgba(255, 249, 246, 0.34);
       --toast-bg: #2A1D1A;
       --toast-ink: #FAF6F0;
     }
 
     html[data-theme="dark"] {
       --bg: #130F0E;
-      --bg-glow-1: rgba(176, 78, 92, 0.18);
-      --bg-glow-2: rgba(196, 152, 102, 0.11);
-      --surface: rgba(29, 22, 21, 0.84);
+      --bg-glow-1: rgba(176, 78, 92, 0.19);
+      --bg-glow-2: rgba(196, 152, 102, 0.12);
+      --surface: rgba(29, 22, 21, 0.85);
       --surface-solid: #1D1615;
-      --surface-hover: #261D1C;
-      --surface-soft: rgba(217, 124, 134, 0.08);
-      --border: rgba(245, 228, 218, 0.11);
-      --border-strong: rgba(217, 124, 134, 0.42);
+      --surface-hover: #271E1D;
+      --surface-soft: rgba(217, 124, 134, 0.09);
+      --border: rgba(245, 228, 218, 0.12);
+      --border-strong: rgba(217, 124, 134, 0.44);
       --ink: #F5ECE6;
       --ink-secondary: #D4C1B8;
       --muted: #A38D85;
       --accent: #D97C86;
       --accent-hover: #E6949D;
-      --accent-soft: rgba(217, 124, 134, 0.14);
+      --accent-soft: rgba(217, 124, 134, 0.15);
       --accent-contrast: #1B1211;
       --gold: #D6B083;
       --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
       --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.38);
       --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.50);
-      --mote-color: rgba(214, 176, 131, 0.32);
-      --mote-rose: rgba(217, 124, 134, 0.30);
+      --mote-color: rgba(214, 176, 131, 0.34);
+      --mote-rose: rgba(217, 124, 134, 0.32);
       --heart-core: #E86B7D;
       --heart-mid: #F4A3AC;
       --heart-gold: #E4C090;
+      --ripple-color: rgba(217, 124, 134, 0.24);
+      --ripple-light: rgba(27, 18, 17, 0.22);
       --toast-bg: #F5ECE6;
       --toast-ink: #1D1615;
     }
@@ -101,10 +105,6 @@
       position: relative;
     }
 
-    .serif {
-      font-family: "Cormorant Garamond", "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    }
-
     /* Ambient warm lighting backdrop */
     .ambient-bg {
       position: fixed;
@@ -128,7 +128,6 @@
       pointer-events: none;
     }
 
-    /* Subtle paper grain overlay */
     .grain {
       position: fixed;
       inset: 0;
@@ -147,6 +146,65 @@
       flex-direction: column;
     }
 
+    /* Ripple host utility */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: scale(0);
+      background: var(--ripple-color);
+      animation: rippleExpand 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 0;
+    }
+
+    .btn-primary .ripple-wave,
+    .btn-whatsapp .ripple-wave {
+      background: var(--ripple-light);
+    }
+
+    @keyframes rippleExpand {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* Gentle shake nudge when clicking incomplete step button */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      88% { transform: translateX(3px); }
+    }
+
+    .shake {
+      animation: gentleShake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 var(--accent-soft); }
+      50% { box-shadow: 0 0 0 8px rgba(158, 62, 75, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(158, 62, 75, 0); }
+    }
+
+    .attention-pulse {
+      animation: pulseRing 0.9s ease-out 2;
+      border-color: var(--accent) !important;
+    }
+
+    /* Focus ring accessibility */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
     /* Top bar */
     .topbar {
       position: sticky;
@@ -155,8 +213,9 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 16px 22px;
-      background: linear-gradient(to bottom, var(--bg) 55%, transparent);
+      gap: 8px;
+      padding: 14px 20px;
+      background: linear-gradient(to bottom, var(--bg) 62%, transparent);
     }
 
     .brand {
@@ -167,17 +226,23 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-secondary);
-      text-decoration: none;
       cursor: pointer;
       background: none;
       border: none;
-      padding: 6px 2px;
+      padding: 7px 10px;
+      border-radius: 999px;
       justify-self: start;
-      transition: color 0.25s ease;
+      transition: color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
     }
 
     .brand:hover {
       color: var(--accent);
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+    }
+
+    .brand:active {
+      transform: scale(0.96);
     }
 
     .brand svg {
@@ -185,6 +250,11 @@
       height: 15px;
       color: var(--accent);
       flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .brand:hover svg {
+      transform: scale(1.22);
     }
 
     .progress-dots {
@@ -204,18 +274,24 @@
     }
 
     .progress-dot {
-      height: 6px;
-      width: 6px;
+      height: 7px;
+      width: 7px;
       border-radius: 999px;
       background: var(--border);
       border: none;
       padding: 0;
       cursor: pointer;
-      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+      position: relative;
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .progress-dot:hover {
+      transform: scale(1.3);
+      background: var(--gold);
     }
 
     .progress-dot.active {
-      width: 24px;
+      width: 26px;
       background: var(--accent);
     }
 
@@ -223,12 +299,14 @@
       background: var(--gold);
     }
 
-    .progress-dot:disabled {
-      cursor: default;
+    .topbar-controls {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .theme-btn {
-      justify-self: end;
+    .pill-toggle {
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -237,6 +315,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-secondary);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.02em;
@@ -247,16 +326,25 @@
       transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
     }
 
-    .theme-btn:hover {
+    .pill-toggle:hover {
       border-color: var(--border-strong);
       color: var(--ink);
       transform: translateY(-1px);
     }
 
-    .theme-btn svg {
+    .pill-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .pill-toggle svg {
       width: 14px;
       height: 14px;
       color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .pill-toggle.is-muted svg {
+      color: var(--muted);
     }
 
     /* Main stage */
@@ -265,7 +353,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 20px 56px;
+      padding: 16px 20px 56px;
     }
 
     .view {
@@ -283,32 +371,19 @@
 
     .view.leaving {
       display: block;
-      animation: viewOut 0.34s cubic-bezier(0.4, 0, 1, 1) forwards;
+      animation: viewOut 0.32s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
 
     @keyframes viewIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.992);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(20px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes viewOut {
-      from {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(-14px);
-      }
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-14px); }
     }
 
-    /* Staggered child reveal */
     .view.active .reveal {
       opacity: 0;
       transform: translateY(14px);
@@ -317,10 +392,7 @@
     }
 
     @keyframes revealUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Ornamental eyebrow & rule */
@@ -333,17 +405,32 @@
       margin: 0 0 14px;
     }
 
-    .ornament {
+    .ornament-btn {
       display: inline-flex;
       align-items: center;
       gap: 12px;
       margin: 0 auto 22px;
       color: var(--gold);
-      opacity: 0.85;
+      opacity: 0.9;
+      background: none;
+      border: none;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
     }
 
-    .ornament::before,
-    .ornament::after {
+    .ornament-btn:hover {
+      color: var(--accent);
+      transform: scale(1.12);
+    }
+
+    .ornament-btn:active {
+      transform: scale(0.92);
+    }
+
+    .ornament-btn::before,
+    .ornament-btn::after {
       content: "";
       display: block;
       width: 34px;
@@ -351,18 +438,18 @@
       background: linear-gradient(to right, transparent, var(--gold));
     }
 
-    .ornament::after {
+    .ornament-btn::after {
       background: linear-gradient(to left, transparent, var(--gold));
     }
 
-    .ornament svg {
-      width: 14px;
-      height: 14px;
+    .ornament-btn svg {
+      width: 15px;
+      height: 15px;
     }
 
     /* Typography */
     h1.hero-title {
-      font-family: "Cormorant Garamond", "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
       font-weight: 400;
       font-size: clamp(2.4rem, 5.8vw, 4.3rem);
       line-height: 1.08;
@@ -379,7 +466,7 @@
     }
 
     h2.step-title {
-      font-family: "Cormorant Garamond", "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
       font-weight: 400;
       font-size: clamp(1.85rem, 4.2vw, 2.85rem);
       line-height: 1.14;
@@ -399,7 +486,7 @@
     /* Hero section */
     .hero {
       text-align: center;
-      padding: clamp(28px, 6vh, 64px) 8px 16px;
+      padding: clamp(26px, 5.5vh, 60px) 8px 16px;
     }
 
     .hero-poem {
@@ -408,11 +495,12 @@
       max-width: 46ch;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
       font-style: italic;
       font-size: clamp(1.02rem, 2vw, 1.18rem);
       color: var(--ink-secondary);
       line-height: 1.6;
+      transition: border-color 0.3s ease, color 0.3s ease;
     }
 
     .hero-meta {
@@ -438,17 +526,32 @@
       border: 1px solid transparent;
       text-decoration: none;
       transition:
-        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.25s ease,
         border-color 0.25s ease,
         box-shadow 0.25s ease,
         opacity 0.25s ease;
+      user-select: none;
+    }
+
+    .btn > * {
+      position: relative;
+      z-index: 1;
     }
 
     .btn svg {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn:hover svg.arrow-right {
+      transform: translateX(3px);
+    }
+
+    .btn:hover svg.arrow-left {
+      transform: translateX(-3px);
     }
 
     .btn-primary {
@@ -457,20 +560,25 @@
       box-shadow: 0 10px 26px var(--accent-soft);
     }
 
-    .btn-primary:hover:not(:disabled) {
+    .btn-primary:hover {
       background: var(--accent-hover);
       transform: translateY(-2px);
       box-shadow: 0 14px 32px var(--accent-soft);
     }
 
-    .btn-primary:active:not(:disabled) {
-      transform: translateY(0) scale(0.985);
+    .btn-primary:active {
+      transform: translateY(0) scale(0.975);
     }
 
-    .btn-primary:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
+    /* Visual incomplete state that remains 100% interactive with shake + toast */
+    .btn-primary.is-incomplete {
+      opacity: 0.58;
       box-shadow: none;
+    }
+
+    .btn-primary.is-incomplete:hover {
+      opacity: 0.78;
+      transform: translateY(-1px);
     }
 
     .btn-ghost {
@@ -487,6 +595,10 @@
       transform: translateY(-1px);
     }
 
+    .btn-ghost:active {
+      transform: scale(0.975);
+    }
+
     .btn-soft {
       background: var(--surface);
       color: var(--ink);
@@ -500,6 +612,10 @@
       transform: translateY(-2px);
     }
 
+    .btn-soft:active {
+      transform: scale(0.975);
+    }
+
     .btn-whatsapp {
       background: #1F7A53;
       color: #F6FBF8;
@@ -509,6 +625,10 @@
     .btn-whatsapp:hover {
       background: #196645;
       transform: translateY(-2px);
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.975);
     }
 
     html[data-theme="dark"] .btn-whatsapp {
@@ -529,6 +649,10 @@
       justify-content: center;
       gap: 16px;
       margin-bottom: 22px;
+      border-radius: 24px;
+      padding: 4px;
+      border: 1px solid transparent;
+      transition: border-color 0.3s ease;
     }
 
     .place-card {
@@ -541,8 +665,6 @@
       border-radius: 20px;
       padding: 22px 20px 20px;
       cursor: pointer;
-      position: relative;
-      overflow: hidden;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: var(--shadow-sm);
@@ -569,10 +691,14 @@
     }
 
     .place-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       border-color: var(--border-strong);
       background: var(--surface-hover);
       box-shadow: var(--shadow-md);
+    }
+
+    .place-card:active {
+      transform: translateY(-1px) scale(0.98);
     }
 
     .place-card:hover::before {
@@ -583,19 +709,22 @@
       border-color: var(--accent);
       background: var(--surface-hover);
       box-shadow: var(--shadow-md), 0 0 0 1px var(--accent);
-      transform: translateY(-3px);
+      transform: translateY(-4px);
     }
 
     .place-card.selected::before {
       opacity: 1;
     }
 
+    .place-top, .place-body {
+      position: relative;
+      z-index: 1;
+    }
+
     .place-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: relative;
-      z-index: 1;
     }
 
     .place-icon {
@@ -607,12 +736,12 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       color: var(--accent);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease;
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.28s ease, color 0.28s ease;
     }
 
     .place-card:hover .place-icon,
     .place-card.selected .place-icon {
-      transform: scale(1.06) rotate(-3deg);
+      transform: scale(1.08) rotate(-4deg);
       background: var(--accent);
       color: var(--accent-contrast);
       border-color: transparent;
@@ -632,30 +761,26 @@
       place-items: center;
       color: var(--accent-contrast);
       background: transparent;
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .place-check svg {
       width: 12px;
       height: 12px;
       opacity: 0;
-      transform: scale(0.5);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.4);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .place-card.selected .place-check {
       background: var(--accent);
       border-color: var(--accent);
+      transform: scale(1.06);
     }
 
     .place-card.selected .place-check svg {
       opacity: 1;
       transform: scale(1);
-    }
-
-    .place-body {
-      position: relative;
-      z-index: 1;
     }
 
     .place-mood {
@@ -683,7 +808,7 @@
       line-height: 1.45;
     }
 
-    /* Sweet reaction note */
+    /* Whisper reaction box */
     .whisper-box {
       min-height: 58px;
       max-width: 560px;
@@ -718,7 +843,6 @@
       flex-shrink: 0;
     }
 
-    /* Step actions row */
     .step-actions {
       display: flex;
       flex-wrap: wrap;
@@ -744,6 +868,8 @@
     }
 
     .chosen-summary-pill {
+      width: 100%;
+      text-align: left;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -752,6 +878,20 @@
       border-radius: 14px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      transition: border-color 0.25s ease, transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .chosen-summary-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .chosen-summary-pill:active {
+      transform: scale(0.99);
     }
 
     .chosen-pill-left {
@@ -790,6 +930,16 @@
       line-height: 1.2;
     }
 
+    .change-tag {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      flex-shrink: 0;
+    }
+
     .link-btn {
       background: none;
       border: none;
@@ -798,13 +948,18 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      padding: 6px 8px;
-      border-radius: 8px;
-      transition: background-color 0.2s ease;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .link-btn:hover {
       background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .link-btn:active {
+      transform: scale(0.96);
     }
 
     .field-group {
@@ -856,7 +1011,12 @@
     .chip:hover {
       border-color: var(--border-strong);
       color: var(--ink);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+    }
+
+    .chip:active {
+      transform: scale(0.95);
     }
 
     .chip.active {
@@ -899,6 +1059,11 @@
       transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
+    .input-field:hover,
+    .textarea-field:hover {
+      border-color: var(--border-strong);
+    }
+
     .input-field:focus,
     .textarea-field:focus {
       border-color: var(--accent);
@@ -922,16 +1087,16 @@
     /* Finale / Heart Stage */
     .finale {
       text-align: center;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
     }
 
     .heart-stage {
       position: relative;
       width: 100%;
-      max-width: 440px;
-      height: 310px;
-      margin: 0 auto 6px;
+      max-width: 460px;
+      height: 300px;
+      margin: 0 auto 8px;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -943,41 +1108,45 @@
       height: 100%;
     }
 
-    .heart-hint {
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin: 0 0 18px;
+    .heart-controls {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
+      margin: 0 0 18px;
       flex-wrap: wrap;
       justify-content: center;
     }
 
-    .replay-btn {
-      background: none;
+    .mini-action-btn {
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--ink-secondary);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 7px 14px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
-    .replay-btn:hover {
+    .mini-action-btn:hover {
       border-color: var(--border-strong);
       color: var(--accent);
-      background: var(--surface);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .mini-action-btn:active {
+      transform: scale(0.95);
     }
 
     .finale-title {
-      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
       font-weight: 400;
       font-size: clamp(2rem, 4.8vw, 3.1rem);
       line-height: 1.12;
@@ -994,14 +1163,209 @@
       color: var(--ink-secondary);
       font-size: 1rem;
       max-width: 48ch;
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
       line-height: 1.6;
+    }
+
+    /* Music player card (Luis Miguel + romantic piano fallback) */
+    .music-card {
+      max-width: 520px;
+      margin: 0 auto 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-md);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .music-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .play-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px var(--accent-soft);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .play-circle:hover {
+      background: var(--accent-hover);
+      transform: scale(1.06);
+    }
+
+    .play-circle:active {
+      transform: scale(0.93);
+    }
+
+    .play-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .music-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--accent);
+      transition: height 0.2s ease;
+    }
+
+    .music-card.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.72s ease-in-out infinite; }
+    .music-card.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.54s ease-in-out infinite 0.15s; }
+    .music-card.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.86s ease-in-out infinite 0.08s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    .music-title {
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .music-artist {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .yt-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .yt-open-link:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .track-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 2px;
+    }
+
+    .track-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .track-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .track-chip:active {
+      transform: scale(0.95);
+    }
+
+    .track-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .embed-frame-wrap {
+      display: none;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #130F0E;
+    }
+
+    .embed-frame-wrap.visible {
+      display: block;
+    }
+
+    .embed-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .music-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
     }
 
     /* Editorial invitation card */
     .invite-ticket {
       max-width: 520px;
-      margin: 0 auto 26px;
+      margin: 0 auto 24px;
       padding: 10px;
       border-radius: 22px;
       background: var(--surface);
@@ -1014,7 +1378,7 @@
     .invite-ticket-inner {
       border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 26px 24px 24px;
+      padding: 24px 20px 22px;
       text-align: center;
     }
 
@@ -1023,38 +1387,45 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 600;
     }
 
     .ticket-rows {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     @media (min-width: 480px) {
       .ticket-rows {
         grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
+        gap: 8px;
       }
     }
 
     .ticket-cell {
+      width: 100%;
       padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
     }
 
-    @media (min-width: 480px) {
-      .ticket-cell {
-        border-bottom: none;
-        border-right: 1px solid var(--border);
-        padding: 4px 10px;
-      }
-      .ticket-cell:last-child {
-        border-right: none;
-      }
+    .ticket-cell:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .ticket-cell:active {
+      transform: scale(0.96);
     }
 
     .ticket-k {
@@ -1062,20 +1433,20 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .ticket-v {
       font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       color: var(--ink);
       font-weight: 500;
       line-height: 1.25;
     }
 
     .ticket-note {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed var(--border);
       font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
       font-style: italic;
@@ -1084,10 +1455,10 @@
     }
 
     .ticket-footer {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 12px;
       color: var(--muted);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .finale-actions {
@@ -1095,7 +1466,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 11px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     /* Toast */
@@ -1115,7 +1486,8 @@
       pointer-events: none;
       z-index: 50;
       transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      text-align: center;
     }
 
     .toast.show {
@@ -1123,7 +1495,23 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Footer */
+    /* Floating sparkle DOM hearts for buttons/ornament */
+    .dom-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      color: var(--accent);
+      font-size: 16px;
+      will-change: transform, opacity;
+      animation: floatDomHeart 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatDomHeart {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -70px))) scale(1.25) rotate(var(--rot, 0deg)); opacity: 0; }
+    }
+
     .site-footer {
       position: relative;
       z-index: 1;
@@ -1131,30 +1519,36 @@
       padding: 10px 20px 22px;
       font-size: 12px;
       color: var(--muted);
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
     @media (max-width: 519px) {
       .place-card {
         max-width: 100%;
         flex: 1 1 100%;
-        padding: 18px 18px;
+        padding: 18px;
       }
       .topbar {
-        padding: 14px 16px;
+        padding: 12px 14px;
       }
-      .theme-btn span {
+      .pill-toggle span {
         display: none;
       }
-      .theme-btn {
+      .pill-toggle {
         padding: 8px 10px;
       }
       .heart-stage {
-        height: 270px;
+        height: 255px;
       }
       .btn {
         width: 100%;
         max-width: 320px;
+      }
+      .yt-open-link span {
+        display: none;
+      }
+      .yt-open-link {
+        padding: 7px 9px;
       }
     }
 
@@ -1173,7 +1567,7 @@
 
   <div class="app-shell">
     <header class="topbar">
-      <button type="button" class="brand" id="homeBtn" aria-label="Volver al inicio">
+      <button type="button" class="brand ripple-host" id="homeBtn" aria-label="Volver al inicio">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
@@ -1181,25 +1575,31 @@
       </button>
 
       <nav class="progress-dots" id="progressDots" aria-label="Progreso de la invitación">
-        <button type="button" class="progress-dot" data-go="1" aria-label="Paso 1: Elegir lugar"></button>
-        <button type="button" class="progress-dot" data-go="2" aria-label="Paso 2: Elegir hora"></button>
-        <button type="button" class="progress-dot" data-go="3" aria-label="Paso 3: Confirmación"></button>
+        <button type="button" class="progress-dot" data-go="1" title="Paso 1: Elegir lugar" aria-label="Paso 1: Elegir lugar"></button>
+        <button type="button" class="progress-dot" data-go="2" title="Paso 2: Elegir hora" aria-label="Paso 2: Elegir hora"></button>
+        <button type="button" class="progress-dot" data-go="3" title="Paso 3: Corazón y música" aria-label="Paso 3: Confirmación"></button>
       </nav>
 
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Cambiar entre modo claro y oscuro">
-        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-        <span id="themeLabel">Noche</span>
-      </button>
+      <div class="topbar-controls">
+        <button type="button" class="pill-toggle ripple-host" id="soundToggle" aria-label="Activar o silenciar sonido">
+          <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <span id="soundLabel">Sonido</span>
+        </button>
+        <button type="button" class="pill-toggle ripple-host" id="themeToggle" aria-label="Cambiar entre modo claro y oscuro">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <span id="themeLabel">Noche</span>
+        </button>
+      </div>
     </header>
 
     <main class="stage">
       <!-- PORTADA -->
       <section class="view active hero" id="view-0" aria-labelledby="hero-heading">
-        <div class="ornament reveal" style="--d: 40ms" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
+        <button type="button" class="ornament-btn reveal" id="heroHeartBtn" style="--d: 40ms" aria-label="Soltar corazones">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
-        </div>
+        </button>
         <p class="eyebrow reveal" style="--d: 90ms" id="heroEyebrow">Una invitación pensada para ti</p>
         <h1 class="hero-title reveal" style="--d: 160ms" id="hero-heading">
           Hay momentos que merecen <em>una pausa bonita.</em>
@@ -1211,13 +1611,13 @@
           «No es el sitio, es con quién se comparte la mesa, las risas y el café que se enfría por quedarse hablando.»
         </blockquote>
         <div class="reveal" style="--d: 400ms">
-          <button type="button" class="btn btn-primary" id="startBtn">
+          <button type="button" class="btn btn-primary ripple-host" id="startBtn">
             <span>Elegir nuestro plan</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
           </button>
-          <p class="hero-meta">Dos pasos sencillos · Con mucho cariño</p>
+          <p class="hero-meta">Dos pasos sencillos · Con música y mucho cariño</p>
         </div>
       </section>
 
@@ -1241,15 +1641,15 @@
         </div>
 
         <div class="step-actions reveal" style="--d: 280ms">
-          <button type="button" class="btn btn-ghost" id="backToHeroBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button type="button" class="btn btn-ghost ripple-host" id="backToHeroBtn">
+            <svg class="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5M11 18l-6-6 6-6"/>
             </svg>
             <span>Volver</span>
           </button>
-          <button type="button" class="btn btn-primary" id="toStep2Btn" disabled>
+          <button type="button" class="btn btn-primary is-incomplete ripple-host" id="toStep2Btn" aria-disabled="true">
             <span>Elegir la hora</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
           </button>
@@ -1267,7 +1667,7 @@
         </div>
 
         <div class="planner-card reveal" style="--d: 220ms">
-          <div class="chosen-summary-pill">
+          <button type="button" class="chosen-summary-pill ripple-host" id="changePlaceBtn" aria-label="Cambiar el lugar elegido">
             <div class="chosen-pill-left">
               <div class="chosen-pill-icon" id="chosenPillIcon" aria-hidden="true"></div>
               <div>
@@ -1275,8 +1675,8 @@
                 <div class="chosen-pill-name" id="chosenPillName">—</div>
               </div>
             </div>
-            <button type="button" class="link-btn" id="changePlaceBtn">Cambiar</button>
-          </div>
+            <span class="change-tag">Cambiar</span>
+          </button>
 
           <div class="field-group">
             <div class="field-head">
@@ -1302,9 +1702,9 @@
 
           <div class="field-group" style="margin-top: -10px;">
             <div class="chips-row" id="dayQuickChips">
-              <button type="button" class="chip" data-day="Hoy">Hoy</button>
-              <button type="button" class="chip" data-day="Mañana">Mañana</button>
-              <button type="button" class="chip" data-day="Este fin de semana">Este fin de semana</button>
+              <button type="button" class="chip ripple-host" data-day="Hoy">Hoy</button>
+              <button type="button" class="chip ripple-host" data-day="Mañana">Mañana</button>
+              <button type="button" class="chip ripple-host" data-day="Este fin de semana">Este fin de semana</button>
             </div>
           </div>
 
@@ -1315,13 +1715,13 @@
         </div>
 
         <div class="step-actions reveal" style="--d: 280ms">
-          <button type="button" class="btn btn-ghost" id="backToStep1Btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button type="button" class="btn btn-ghost ripple-host" id="backToStep1Btn">
+            <svg class="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5M11 18l-6-6 6-6"/>
             </svg>
             <span>Atrás</span>
           </button>
-          <button type="button" class="btn btn-primary" id="confirmBtn" disabled>
+          <button type="button" class="btn btn-primary is-incomplete ripple-host" id="confirmBtn" aria-disabled="true">
             <span>Confirmar nuestra cita</span>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -1330,65 +1730,104 @@
         </div>
       </section>
 
-      <!-- PASO 3: FINAL CON CORAZÓN -->
+      <!-- PASO 3: FINAL CON CORAZÓN Y MÚSICA -->
       <section class="view finale" id="view-3" aria-labelledby="finale-heading">
-        <div class="heart-stage reveal" style="--d: 40ms" id="heartStage" title="Toca el corazón">
-          <canvas id="heartCanvas" aria-label="Animación de partículas formando un corazón"></canvas>
+        <div class="heart-stage reveal" style="--d: 40ms" id="heartStage" title="Toca el corazón o mueve el cursor">
+          <canvas id="heartCanvas" aria-label="Animación interactiva de partículas formando un corazón"></canvas>
         </div>
 
-        <div class="heart-hint reveal" style="--d: 180ms">
-          <span>Toca el corazón para soltar destellos</span>
-          <button type="button" class="replay-btn" id="replayHeartBtn">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="heart-controls reveal" style="--d: 180ms">
+          <button type="button" class="mini-action-btn ripple-host" id="replayHeartBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
             </svg>
             Repetir animación
           </button>
+          <button type="button" class="mini-action-btn ripple-host" id="showerBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            Lluvia de corazones
+          </button>
         </div>
 
-        <h2 class="finale-title reveal" style="--d: 260ms" id="finale-heading">
+        <h2 class="finale-title reveal" style="--d: 240ms" id="finale-heading">
           Entonces es un plan <em>muy especial.</em>
         </h2>
-        <p class="finale-sub reveal" style="--d: 340ms" id="finaleSub">
+        <p class="finale-sub reveal" style="--d: 310ms" id="finaleSub">
           Prometo llegar puntual, con toda mi atención y ganas de convertir un rato sencillo en uno de esos recuerdos que dan ganas de repetir.
         </p>
 
-        <div class="invite-ticket reveal" style="--d: 420ms">
+        <!-- REPRODUCTOR ROMÁNTICO (LUIS MIGUEL + MELODÍA DE PIANO) -->
+        <div class="music-card reveal" id="musicCard" style="--d: 370ms">
+          <div class="music-top">
+            <button type="button" class="play-circle ripple-host" id="musicPlayBtn" aria-label="Reproducir o pausar música">
+              <svg id="musicPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+            <div class="music-meta">
+              <div class="music-eyebrow">
+                <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span id="musicStatus">Música para nuestra cita</span>
+              </div>
+              <div class="music-title" id="musicTitle">Por Debajo de la Mesa</div>
+              <div class="music-artist" id="musicArtist">Luis Miguel</div>
+            </div>
+            <a class="yt-open-link ripple-host" id="ytOpenLink" href="https://www.youtube.com/watch?v=giAE7Yz7gHI" target="_blank" rel="noopener noreferrer" aria-label="Abrir canción en YouTube">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 15l5.19-3L10 9v6zm11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/>
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+
+          <div class="track-selector" id="trackSelector" role="group" aria-label="Elegir canción"></div>
+
+          <div class="embed-frame-wrap" id="embedWrap"></div>
+
+          <div class="music-note" id="musicNote"></div>
+        </div>
+
+        <audio id="localAudio" preload="none"></audio>
+
+        <!-- TARJETA RESUMEN (CADA CELDA ES INTERACTIVA PARA EDITAR) -->
+        <div class="invite-ticket reveal" style="--d: 440ms">
           <div class="invite-ticket-inner">
-            <div class="ticket-eyebrow">Resumen de nuestra cita</div>
+            <div class="ticket-eyebrow">Resumen de nuestra cita · toca para editar</div>
             <div class="ticket-rows">
-              <div class="ticket-cell">
+              <button type="button" class="ticket-cell ripple-host" data-edit="1" aria-label="Cambiar lugar">
                 <div class="ticket-k">Lugar</div>
                 <div class="ticket-v" id="sumPlace">—</div>
-              </div>
-              <div class="ticket-cell">
+              </button>
+              <button type="button" class="ticket-cell ripple-host" data-edit="2-day" aria-label="Cambiar día">
                 <div class="ticket-k">Día</div>
                 <div class="ticket-v" id="sumDay">Por coordinar</div>
-              </div>
-              <div class="ticket-cell">
+              </button>
+              <button type="button" class="ticket-cell ripple-host" data-edit="2-time" aria-label="Cambiar hora">
                 <div class="ticket-k">Hora</div>
                 <div class="ticket-v" id="sumTime">—</div>
-              </div>
+              </button>
             </div>
             <div class="ticket-note" id="sumNote" style="display:none;"></div>
             <div class="ticket-footer" id="sumQuote"></div>
           </div>
         </div>
 
-        <div class="finale-actions reveal" style="--d: 500ms">
-          <button type="button" class="btn btn-primary" id="copyBtn">
+        <div class="finale-actions reveal" style="--d: 510ms">
+          <button type="button" class="btn btn-primary ripple-host" id="copyBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
             </svg>
             <span>Copiar respuesta</span>
           </button>
-          <a class="btn btn-whatsapp" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-whatsapp ripple-host" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.4-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
             </svg>
             <span>Enviar por WhatsApp</span>
           </a>
-          <a class="btn btn-soft" id="emailBtn" href="#" style="display:none;">
+          <a class="btn btn-soft ripple-host" id="emailBtn" href="#" style="display:none;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>
             </svg>
@@ -1397,7 +1836,7 @@
         </div>
 
         <div class="reveal" style="--d: 560ms">
-          <button type="button" class="link-btn" id="editChoiceBtn">← Cambiar lugar u hora</button>
+          <button type="button" class="link-btn ripple-host" id="editChoiceBtn">← Cambiar lugar u hora</button>
         </div>
       </section>
     </main>
@@ -1420,6 +1859,14 @@
       whatsappNumber: "",      // Opcional: código de país + número, sin + ni espacios (ej. "50688888888")
       email: "",               // Opcional: correo para activar el botón "Enviar por correo"
       defaultTheme: "light",   // "light" (marfil cálido) o "dark" (noche aterciopelada)
+      soundEnabled: true,      // Sonidos sutiles en botones y música automática al confirmar
+      // Modo musical del final:
+      // - "piano": melodía romántica de piano en vivo (funciona sin conexión y en vista previa)
+      // - "youtube": incrusta el video oficial de Luis Miguel al confirmar (ideal en GitHub Pages)
+      // - "mp3": reproduce tu archivo local/URL configurado en `songSrc`
+      musicMode: "youtube",
+      songSrc: "",             // Opcional: ej. "audio/luis-miguel.mp3" si agregas un MP3 propio
+      defaultTrackId: "por-debajo",
       suggestedTimes: [        // Horas sugeridas temporales en formato 24h ("HH:MM")
         "11:00",
         "14:30",
@@ -1429,6 +1876,37 @@
         "20:00",
       ],
     };
+
+    const TRACKS = [
+      {
+        id: "por-debajo",
+        title: "Por Debajo de la Mesa",
+        artist: "Luis Miguel",
+        youtubeId: "giAE7Yz7gHI",
+        youtubeUrl: "https://www.youtube.com/watch?v=giAE7Yz7gHI",
+      },
+      {
+        id: "la-incondicional",
+        title: "La Incondicional",
+        artist: "Luis Miguel",
+        youtubeId: "wOjzo02Tmck",
+        youtubeUrl: "https://www.youtube.com/watch?v=wOjzo02Tmck",
+      },
+      {
+        id: "sabor-a-mi",
+        title: "Sabor a Mí",
+        artist: "Luis Miguel",
+        youtubeId: "cNo-d6Y6w8Y",
+        youtubeUrl: "https://www.youtube.com/watch?v=cNo-d6Y6w8Y",
+      },
+      {
+        id: "piano-bolero",
+        title: "Melodía de piano",
+        artist: "Bolero instrumental",
+        youtubeId: null,
+        youtubeUrl: "https://www.youtube.com/watch?v=giAE7Yz7gHI",
+      },
+    ];
 
     const PLACES = [
       {
@@ -1500,6 +1978,10 @@
       dayLabel: "",
       dateISO: "",
       note: "",
+      soundOn: CONFIG.soundEnabled,
+      activeTrackId: CONFIG.defaultTrackId,
+      musicPlaying: false,
+      activeEngine: null, // "piano" | "youtube" | "mp3" | null
     };
 
     // Elements
@@ -1507,6 +1989,9 @@
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
     const themeLabel = document.getElementById("themeLabel");
+    const soundToggle = document.getElementById("soundToggle");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
     const progressDots = document.getElementById("progressDots");
     const placesGrid = document.getElementById("placesGrid");
     const whisperBox = document.getElementById("whisperBox");
@@ -1523,6 +2008,23 @@
     const noteInput = document.getElementById("noteInput");
     const confirmBtn = document.getElementById("confirmBtn");
     const toastEl = document.getElementById("toast");
+    const musicCard = document.getElementById("musicCard");
+    const musicPlayBtn = document.getElementById("musicPlayBtn");
+    const musicPlayIcon = document.getElementById("musicPlayIcon");
+    const musicStatus = document.getElementById("musicStatus");
+    const musicTitle = document.getElementById("musicTitle");
+    const musicArtist = document.getElementById("musicArtist");
+    const ytOpenLink = document.getElementById("ytOpenLink");
+    const trackSelector = document.getElementById("trackSelector");
+    const embedWrap = document.getElementById("embedWrap");
+    const musicNote = document.getElementById("musicNote");
+    const localAudio = document.getElementById("localAudio");
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
     // Personalize optional name
     if (CONFIG.personName && CONFIG.personName.trim()) {
@@ -1531,13 +2033,272 @@
       document.getElementById("finale-heading").innerHTML = `Gracias, <em>${escapeHtml(safeName)}.</em>`;
     }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+    /* ============================================================
+     *  WEB AUDIO: UI CHIMES + ROMANTIC BOLERO PIANO MELODY
+     * ============================================================ */
+    let audioCtx = null;
+    let pianoTimer = null;
+    let pianoStep = 0;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
     }
 
-    // Theme management
+    function playTone(freq, duration = 0.28, gainPeak = 0.045, type = "sine", delay = 0) {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.04);
+    }
+
+    function sfxTap() {
+      playTone(523.25, 0.14, 0.025, "triangle");
+    }
+
+    function sfxPlace() {
+      playTone(392.0, 0.26, 0.032, "sine", 0);
+      playTone(523.25, 0.34, 0.036, "sine", 0.07);
+      playTone(659.25, 0.42, 0.028, "triangle", 0.14);
+    }
+
+    function sfxTime() {
+      playTone(440.0, 0.22, 0.028, "sine", 0);
+      playTone(587.33, 0.32, 0.030, "sine", 0.06);
+    }
+
+    function sfxNudge() {
+      playTone(260, 0.14, 0.03, "sine", 0);
+      playTone(220, 0.18, 0.025, "sine", 0.09);
+    }
+
+    function sfxHeartSparkle() {
+      const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+      const base = notes[Math.floor(Math.random() * 3)];
+      playTone(base, 0.45, 0.028, "sine", 0);
+      playTone(base * 1.25, 0.55, 0.022, "triangle", 0.07);
+    }
+
+    // Dreamy original bolero-inspired piano arpeggio progression (Fmaj7 - Dm7 - Gm7 - C9)
+    const BOLERO_PROGRESSION = [
+      { bass: 174.61, chord: [261.63, 329.63, 349.23, 440.00], melody: [523.25, 587.33, 523.25, 440.00] },
+      { bass: 146.83, chord: [220.00, 261.63, 329.63, 349.23], melody: [440.00, 523.25, 440.00, 392.00] },
+      { bass: 196.00, chord: [233.08, 293.66, 349.23, 392.00], melody: [466.16, 440.00, 392.00, 349.23] },
+      { bass: 130.81, chord: [233.08, 293.66, 329.63, 392.00], melody: [392.00, 440.00, 466.16, 523.25] },
+    ];
+
+    function schedulePianoBar() {
+      if (!state.musicPlaying || state.activeEngine !== "piano" || !state.soundOn) return;
+      const bar = BOLERO_PROGRESSION[pianoStep % BOLERO_PROGRESSION.length];
+      pianoStep++;
+
+      // Warm bass + soft pad
+      playTone(bar.bass, 2.75, 0.055, "sine", 0);
+      bar.chord.forEach((f, idx) => {
+        playTone(f, 2.4, 0.017, "triangle", 0.08 + idx * 0.09);
+      });
+      // Delicate melody phrase (bolero pulse)
+      const offsets = [0.22, 0.88, 1.56, 2.18];
+      bar.melody.forEach((f, idx) => {
+        playTone(f, 0.92, 0.032, "sine", offsets[idx]);
+        playTone(f * 2, 0.45, 0.008, "triangle", offsets[idx]);
+      });
+
+      pianoTimer = setTimeout(schedulePianoBar, 2850);
+    }
+
+    function stopAllMusic() {
+      if (pianoTimer) {
+        clearTimeout(pianoTimer);
+        pianoTimer = null;
+      }
+      if (!localAudio.paused) {
+        localAudio.pause();
+      }
+      embedWrap.innerHTML = "";
+      embedWrap.classList.remove("visible");
+      state.musicPlaying = false;
+      state.activeEngine = null;
+      syncMusicUI();
+    }
+
+    function getActiveTrack() {
+      return TRACKS.find((t) => t.id === state.activeTrackId) || TRACKS[0];
+    }
+
+    function playSelectedTrack(fromUserGesture = false) {
+      stopAllMusic();
+      const track = getActiveTrack();
+      if (!state.soundOn && !fromUserGesture) return;
+      if (!state.soundOn && fromUserGesture) {
+        setSound(true);
+      }
+
+      // Priority 1: Local MP3 configured by user
+      if (CONFIG.musicMode === "mp3" && CONFIG.songSrc) {
+        localAudio.src = CONFIG.songSrc;
+        localAudio.loop = true;
+        localAudio.volume = 0.72;
+        state.activeEngine = "mp3";
+        localAudio.play()
+          .then(() => {
+            state.musicPlaying = true;
+            syncMusicUI();
+          })
+          .catch(() => {
+            state.musicPlaying = false;
+            syncMusicUI();
+          });
+        return;
+      }
+
+      // Priority 2: Official Luis Miguel YouTube embed (enabled on deployed index.html)
+      if (CONFIG.musicMode === "youtube" && track.youtubeId) {
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${track.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+        iframe.title = `${track.title} — ${track.artist}`;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        embedWrap.appendChild(iframe);
+        embedWrap.classList.add("visible");
+        state.activeEngine = "youtube";
+        state.musicPlaying = true;
+        syncMusicUI();
+        return;
+      }
+
+      // Priority 3: Built-in romantic bolero piano melody (guaranteed instant autoplay!)
+      state.activeEngine = "piano";
+      state.musicPlaying = true;
+      pianoStep = 0;
+      getAudioCtx();
+      schedulePianoBar();
+      syncMusicUI();
+    }
+
+    function syncMusicUI() {
+      const track = getActiveTrack();
+      musicTitle.textContent = track.title;
+      musicArtist.textContent = track.artist;
+      ytOpenLink.href = track.youtubeUrl;
+      musicCard.classList.toggle("playing", state.musicPlaying);
+
+      if (state.musicPlaying) {
+        musicPlayIcon.innerHTML = `<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>`;
+        musicStatus.textContent = state.activeEngine === "piano"
+          ? "Sonando · Melodía de piano"
+          : "Sonando ahora";
+      } else {
+        musicPlayIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+        musicStatus.textContent = "Toca play para escuchar";
+      }
+
+      trackSelector.querySelectorAll(".track-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.id === state.activeTrackId);
+      });
+
+      if (CONFIG.musicMode === "youtube" && track.youtubeId) {
+        musicNote.textContent = "Si tu navegador pausa el video automático, toca play dentro del reproductor o elige “Melodía de piano”.";
+      } else if (CONFIG.musicMode === "mp3" && CONFIG.songSrc) {
+        musicNote.textContent = "Reproduciendo la canción configurada para nuestra cita.";
+      } else {
+        musicNote.textContent = "En esta vista previa suena nuestra melodía de piano en vivo; el botón YouTube abre la canción oficial de Luis Miguel.";
+      }
+    }
+
+    // Build track selector chips
+    TRACKS.forEach((track) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "track-chip ripple-host";
+      chip.dataset.id = track.id;
+      chip.textContent = track.id === "piano-bolero" ? "♪ Melodía piano" : track.title;
+      chip.addEventListener("click", () => {
+        state.activeTrackId = track.id;
+        playSelectedTrack(true);
+        showToast(track.id === "piano-bolero"
+          ? "Sonando melodía romántica de piano"
+          : `Elegiste: ${track.title} — ${track.artist}`);
+      });
+      trackSelector.appendChild(chip);
+    });
+
+    musicPlayBtn.addEventListener("click", () => {
+      if (state.musicPlaying) {
+        stopAllMusic();
+      } else {
+        playSelectedTrack(true);
+      }
+    });
+
+    syncMusicUI();
+
+    /* ============================================================
+     *  GLOBAL INTERACTIVE RIPPLE + DOM HEART BURSTS
+     * ============================================================ */
+    document.addEventListener("pointerdown", (e) => {
+      const host = e.target.closest(".ripple-host");
+      if (!host) return;
+      const rect = host.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 0.72;
+      const wave = document.createElement("span");
+      wave.className = "ripple-wave";
+      wave.style.width = `${size}px`;
+      wave.style.height = `${size}px`;
+      wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+      wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+      host.appendChild(wave);
+      setTimeout(() => wave.remove(), 650);
+    });
+
+    function burstDomHearts(x, y, count = 8) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "dom-heart";
+        el.textContent = i % 3 === 0 ? "✦" : "♥";
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${11 + Math.random() * 11}px`;
+        el.style.color = i % 3 === 0 ? "var(--gold)" : "var(--accent)";
+        const dx = (Math.random() - 0.5) * 150;
+        const dy = -48 - Math.random() * 95;
+        const rot = (Math.random() - 0.5) * 50;
+        el.style.setProperty("--dx", `${dx}px`);
+        el.style.setProperty("--dy", `${dy}px`);
+        el.style.setProperty("--rot", `${rot}deg`);
+        el.style.animationDelay = `${Math.random() * 0.14}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      }
+    }
+
+    // Hero ornament click bursts hearts!
+    document.getElementById("heroHeartBtn").addEventListener("click", (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      burstDomHearts(r.left + r.width / 2, r.top + r.height / 2, 10);
+      sfxHeartSparkle();
+    });
+
+    /* ============================================================
+     *  THEME & SOUND TOGGLES
+     * ============================================================ */
     function setTheme(theme) {
       htmlEl.setAttribute("data-theme", theme);
       if (theme === "dark") {
@@ -1552,13 +2313,37 @@
       window.dispatchEvent(new Event("themechange"));
     }
 
+    function setSound(on) {
+      state.soundOn = on;
+      soundToggle.classList.toggle("is-muted", !on);
+      if (on) {
+        soundIcon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`;
+        soundLabel.textContent = "Sonido";
+      } else {
+        soundIcon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
+        soundLabel.textContent = "Silencio";
+        if (state.musicPlaying) stopAllMusic();
+      }
+    }
+
     themeToggle.addEventListener("click", () => {
       const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
       setTheme(next);
+      sfxTap();
     });
-    setTheme(CONFIG.defaultTheme === "dark" ? "dark" : "light");
 
-    // Time & date helpers
+    soundToggle.addEventListener("click", () => {
+      setSound(!state.soundOn);
+      if (state.soundOn) sfxTap();
+      showToast(state.soundOn ? "Sonido activado" : "Sonido en silencio");
+    });
+
+    setTheme(CONFIG.defaultTheme === "dark" ? "dark" : "light");
+    setSound(CONFIG.soundEnabled);
+
+    /* ============================================================
+     *  HELPERS
+     * ============================================================ */
     function formatTime12(time24) {
       if (!time24 || !/^\d{2}:\d{2}$/.test(time24)) return "";
       const [hStr, mStr] = time24.split(":");
@@ -1595,11 +2380,29 @@
       return "Por coordinar";
     }
 
-    // Build place cards
+    let toastTimer = null;
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function nudgeElement(el) {
+      if (!el) return;
+      el.classList.remove("shake", "attention-pulse");
+      void el.offsetWidth;
+      el.classList.add("shake", "attention-pulse");
+      setTimeout(() => el.classList.remove("shake", "attention-pulse"), 1800);
+    }
+
+    /* ============================================================
+     *  BUILD PLACE CARDS (STEP 1)
+     * ============================================================ */
     PLACES.forEach((place) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "place-card";
+      btn.className = "place-card ripple-host";
       btn.setAttribute("role", "radio");
       btn.setAttribute("aria-checked", "false");
       btn.dataset.id = place.id;
@@ -1618,7 +2421,11 @@
           <p class="place-desc">${place.desc}</p>
         </div>
       `;
-      btn.addEventListener("click", () => selectPlace(place.id));
+      btn.addEventListener("click", (e) => {
+        selectPlace(place.id);
+        sfxPlace();
+        burstDomHearts(e.clientX || btn.getBoundingClientRect().left + 60, e.clientY || btn.getBoundingClientRect().top + 40, 5);
+      });
       placesGrid.appendChild(btn);
     });
 
@@ -1633,22 +2440,26 @@
       if (place) {
         whisperText.textContent = place.whisper;
         whisperBox.classList.add("show");
-        toStep2Btn.disabled = false;
+        toStep2Btn.classList.remove("is-incomplete");
+        toStep2Btn.setAttribute("aria-disabled", "false");
       }
       updateProgressDots();
     }
 
-    // Build suggested time chips
+    /* ============================================================
+     *  TIME & DAY CONTROLS (STEP 2)
+     * ============================================================ */
     CONFIG.suggestedTimes.forEach((t24) => {
       const chip = document.createElement("button");
       chip.type = "button";
-      chip.className = "chip";
+      chip.className = "chip ripple-host";
       chip.dataset.time = t24;
       chip.textContent = formatTime12(t24);
       chip.addEventListener("click", () => {
         state.time24 = t24;
         customTime.value = t24;
         syncTimeUI();
+        sfxTime();
       });
       timeChips.appendChild(chip);
     });
@@ -1658,7 +2469,9 @@
         chip.classList.toggle("active", chip.dataset.time === state.time24);
       });
       timePreview.textContent = state.time24 ? `Nos veríamos a las ${formatTime12(state.time24)}` : "";
-      confirmBtn.disabled = !(state.placeId && state.time24);
+      const ready = Boolean(state.placeId && state.time24);
+      confirmBtn.classList.toggle("is-incomplete", !ready);
+      confirmBtn.setAttribute("aria-disabled", ready ? "false" : "true");
       updateProgressDots();
     }
 
@@ -1667,14 +2480,12 @@
       syncTimeUI();
     });
 
-    // Day quick chips + date input
     const today = new Date();
-    const minIso = [
+    customDate.min = [
       today.getFullYear(),
       String(today.getMonth() + 1).padStart(2, "0"),
       String(today.getDate()).padStart(2, "0"),
     ].join("-");
-    customDate.min = minIso;
 
     dayQuickChips.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -1687,6 +2498,7 @@
           customDate.value = "";
         }
         syncDayUI();
+        sfxTap();
       });
     });
 
@@ -1694,6 +2506,7 @@
       state.dateISO = customDate.value;
       if (state.dateISO) state.dayLabel = "";
       syncDayUI();
+      sfxTap();
     });
 
     function syncDayUI() {
@@ -1707,12 +2520,30 @@
       state.note = noteInput.value.trim();
     });
 
-    // Navigation & view transitions
+    /* ============================================================
+     *  NAVIGATION & TRANSITIONS
+     * ============================================================ */
     let transitionLock = false;
-    function goToStep(nextStep) {
+    function goToStep(nextStep, focusTarget) {
       if (transitionLock || nextStep === state.step) return;
-      if (nextStep >= 2 && !state.placeId) return;
-      if (nextStep === 3 && (!state.placeId || !state.time24)) return;
+      if (nextStep >= 2 && !state.placeId) {
+        sfxNudge();
+        showToast("Primero elige el lugar que más te guste");
+        nudgeElement(placesGrid);
+        return;
+      }
+      if (nextStep === 3 && !state.time24) {
+        sfxNudge();
+        showToast("Elige o escribe tu hora ideal para continuar");
+        nudgeElement(customTime);
+        customTime.focus();
+        return;
+      }
+
+      // Leaving finale stops music cleanly only if returning to hero
+      if (state.step === 3 && nextStep === 0 && state.musicPlaying) {
+        stopAllMusic();
+      }
 
       transitionLock = true;
       const currentEl = document.getElementById(`view-${state.step}`);
@@ -1729,7 +2560,9 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
         updateProgressDots();
         transitionLock = false;
-      }, 320);
+        if (focusTarget === "time") customTime.focus();
+        if (focusTarget === "date") customDate.focus();
+      }, 300);
     }
 
     function prepareStep(step) {
@@ -1743,12 +2576,9 @@
         syncDayUI();
       } else if (step === 3) {
         const place = getSelectedPlace();
-        const formattedTime = formatTime12(state.time24);
-        const dayText = getDayDisplay();
-
         document.getElementById("sumPlace").textContent = place ? place.name : "—";
-        document.getElementById("sumDay").textContent = dayText;
-        document.getElementById("sumTime").textContent = formattedTime || "—";
+        document.getElementById("sumDay").textContent = getDayDisplay();
+        document.getElementById("sumTime").textContent = formatTime12(state.time24) || "—";
         document.getElementById("sumQuote").textContent = place ? place.whisper : "";
 
         const noteEl = document.getElementById("sumNote");
@@ -1774,7 +2604,6 @@
           emailBtn.style.display = "none";
         }
 
-        // Launch luminous particle heart!
         requestAnimationFrame(() => startHeartAnimation(true));
       }
     }
@@ -1785,25 +2614,89 @@
         const target = parseInt(dot.dataset.go, 10);
         dot.classList.toggle("active", target === state.step);
         dot.classList.toggle("done", target < state.step);
-        dot.disabled = (target === 2 && !state.placeId) || (target === 3 && (!state.placeId || !state.time24));
       });
     }
 
     progressDots.querySelectorAll(".progress-dot").forEach((dot) => {
       dot.addEventListener("click", () => {
         const target = parseInt(dot.dataset.go, 10);
-        if (!dot.disabled) goToStep(target);
+        sfxTap();
+        goToStep(target);
       });
     });
 
-    document.getElementById("homeBtn").addEventListener("click", () => goToStep(0));
-    document.getElementById("startBtn").addEventListener("click", () => goToStep(1));
-    document.getElementById("backToHeroBtn").addEventListener("click", () => goToStep(0));
-    document.getElementById("toStep2Btn").addEventListener("click", () => goToStep(2));
-    document.getElementById("changePlaceBtn").addEventListener("click", () => goToStep(1));
-    document.getElementById("backToStep1Btn").addEventListener("click", () => goToStep(1));
-    document.getElementById("confirmBtn").addEventListener("click", () => goToStep(3));
-    document.getElementById("editChoiceBtn").addEventListener("click", () => goToStep(2));
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      sfxTap();
+      goToStep(0);
+    });
+    document.getElementById("startBtn").addEventListener("click", () => {
+      sfxTap();
+      goToStep(1);
+    });
+    document.getElementById("backToHeroBtn").addEventListener("click", () => {
+      sfxTap();
+      goToStep(0);
+    });
+    toStep2Btn.addEventListener("click", () => {
+      if (!state.placeId) {
+        sfxNudge();
+        showToast("Primero elige el lugar que más te guste");
+        nudgeElement(placesGrid);
+        nudgeElement(toStep2Btn);
+        return;
+      }
+      sfxTap();
+      goToStep(2);
+    });
+    document.getElementById("changePlaceBtn").addEventListener("click", () => {
+      sfxTap();
+      goToStep(1);
+    });
+    document.getElementById("backToStep1Btn").addEventListener("click", () => {
+      sfxTap();
+      goToStep(1);
+    });
+    confirmBtn.addEventListener("click", () => {
+      if (!state.time24) {
+        sfxNudge();
+        showToast("Elige o escribe tu hora ideal para continuar");
+        nudgeElement(customTime);
+        nudgeElement(confirmBtn);
+        customTime.focus();
+        return;
+      }
+      // Start music directly inside the user click gesture for browser autoplay!
+      if (state.soundOn) {
+        playSelectedTrack(true);
+      }
+      goToStep(3);
+    });
+    document.getElementById("editChoiceBtn").addEventListener("click", () => {
+      sfxTap();
+      goToStep(2);
+    });
+
+    // Clickable invitation ticket cells to jump straight to editing
+    document.querySelectorAll(".ticket-cell").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        sfxTap();
+        const mode = cell.dataset.edit;
+        if (mode === "1") goToStep(1);
+        else if (mode === "2-day") goToStep(2, "date");
+        else goToStep(2, "time");
+      });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+      if (e.key === "Enter" && state.step === 0) {
+        goToStep(1);
+      } else if (e.key === " " && state.step === 3) {
+        e.preventDefault();
+        musicPlayBtn.click();
+      }
+    });
 
     function buildResponseMessage() {
       const place = getSelectedPlace();
@@ -1817,20 +2710,10 @@
       return lines.join("\n");
     }
 
-    // Copy to clipboard
-    let toastTimer = null;
-    function showToast(text) {
-      toastEl.textContent = text;
-      toastEl.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
-    }
-
     document.getElementById("copyBtn").addEventListener("click", async () => {
       const msg = buildResponseMessage();
       try {
         await navigator.clipboard.writeText(msg);
-        showToast("¡Respuesta copiada! Lista para compartir");
       } catch {
         const ta = document.createElement("textarea");
         ta.value = msg;
@@ -1840,12 +2723,17 @@
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast("¡Respuesta copiada! Lista para compartir");
       }
+      sfxPlace();
+      showToast("¡Respuesta copiada! Lista para compartir");
+    });
+
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      sfxPlace();
     });
 
     /* ============================================================
-     *  AMBIENT FLOATING MOTES (soft warm background canvas)
+     *  AMBIENT FLOATING MOTES
      * ============================================================ */
     const ambientCanvas = document.getElementById("ambientCanvas");
     const aCtx = ambientCanvas.getContext("2d");
@@ -1887,8 +2775,7 @@
         if (m.x < -12) m.x = window.innerWidth + 12;
         if (m.x > window.innerWidth + 12) m.x = -12;
 
-        const twinkle = 0.45 + 0.55 * Math.sin(t * 0.0018 + m.phase);
-        aCtx.globalAlpha = twinkle;
+        aCtx.globalAlpha = 0.45 + 0.55 * Math.sin(t * 0.0018 + m.phase);
         aCtx.fillStyle = m.rose ? rose : gold;
         aCtx.beginPath();
         aCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
@@ -1907,7 +2794,7 @@
     requestAnimationFrame(animateAmbient);
 
     /* ============================================================
-     *  FINALE: LUMINOUS PARTICLE HEART CANVAS
+     *  FINALE: INTERACTIVE PARTICLE HEART CANVAS
      * ============================================================ */
     const heartStage = document.getElementById("heartStage");
     const heartCanvas = document.getElementById("heartCanvas");
@@ -1918,8 +2805,9 @@
     let heartRaf = null;
     let heartStartTime = 0;
     let pulseBoost = 0;
-    let heartWidth = 440;
-    let heartHeight = 310;
+    let heartWidth = 460;
+    let heartHeight = 300;
+    let pointer = { x: null, y: null };
 
     function getHeartPoint(t, scale) {
       const x = 16 * Math.pow(Math.sin(t), 3);
@@ -1939,8 +2827,8 @@
 
     function resizeHeartCanvas() {
       const rect = heartStage.getBoundingClientRect();
-      heartWidth = Math.max(260, rect.width || 440);
-      heartHeight = Math.max(240, rect.height || 310);
+      heartWidth = Math.max(260, rect.width || 460);
+      heartHeight = Math.max(230, rect.height || 300);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       heartCanvas.width = heartWidth * dpr;
       heartCanvas.height = heartHeight * dpr;
@@ -1953,7 +2841,6 @@
       const particles = [];
 
       for (let i = 0; i < total; i++) {
-        // Blend outline particles (65%) with soft interior glow particles (35%)
         const isOutline = i < total * 0.65;
         const t = (i / (isOutline ? total * 0.65 : total)) * Math.PI * 2 + (Math.random() - 0.5) * 0.06;
         const rFactor = isOutline
@@ -1997,23 +2884,22 @@
       ctx.restore();
     }
 
-    function spawnBurst(originX, originY, count = 14) {
-      pulseBoost = 0.14;
+    function spawnBurst(originX, originY, count = 16) {
+      pulseBoost = 0.16;
       const colors = readHeartColors();
       const palette = [colors.core, colors.mid, colors.gold];
       for (let i = 0; i < count; i++) {
-        const a = -Math.PI * 0.9 + Math.random() * Math.PI * 0.8 + (Math.random() - 0.5) * 1.6;
-        const speed = 1.6 + Math.random() * 3.1;
+        const a = -Math.PI * 0.9 + Math.random() * Math.PI * 0.8 + (Math.random() - 0.5) * 1.8;
+        const speed = 1.6 + Math.random() * 3.4;
         miniHearts.push({
           x: originX,
           y: originY,
           vx: Math.cos(a) * speed,
-          vy: Math.sin(a) * speed - 1.2,
+          vy: Math.sin(a) * speed - 1.3,
           size: 8 + Math.random() * 11,
           life: 1,
-          decay: 0.011 + Math.random() * 0.011,
+          decay: 0.010 + Math.random() * 0.011,
           color: palette[i % palette.length],
-          spin: (Math.random() - 0.5) * 0.04,
         });
       }
     }
@@ -2030,28 +2916,39 @@
 
       hCtx.clearRect(0, 0, heartWidth, heartHeight);
 
-      // Soft warm radial halo behind heart
       const beatRaw = Math.sin(elapsed * 0.0038) * 0.5 + 0.5;
-      const doubleBeat = Math.pow(Math.max(0, Math.sin(elapsed * 0.0036)), 6) * 0.065
+      const musicExtra = state.musicPlaying ? 0.018 : 0;
+      const doubleBeat = Math.pow(Math.max(0, Math.sin(elapsed * 0.0036)), 6) * (0.065 + musicExtra)
         + Math.pow(Math.max(0, Math.sin(elapsed * 0.0036 - 0.45)), 8) * 0.04;
       pulseBoost *= 0.92;
       const beatScale = 1 + doubleBeat + pulseBoost;
 
-      const haloRadius = Math.min(heartWidth, heartHeight) * (0.42 + beatRaw * 0.04);
+      const haloRadius = Math.min(heartWidth, heartHeight) * (0.43 + beatRaw * 0.04 + (state.musicPlaying ? 0.03 : 0));
       const grad = hCtx.createRadialGradient(cx, cy, 4, cx, cy, haloRadius);
-      grad.addColorStop(0, colors.dark ? "rgba(232, 107, 125, 0.24)" : "rgba(196, 69, 87, 0.16)");
-      grad.addColorStop(0.55, colors.dark ? "rgba(228, 192, 144, 0.08)" : "rgba(217, 169, 120, 0.07)");
+      grad.addColorStop(0, colors.dark ? "rgba(232, 107, 125, 0.25)" : "rgba(196, 69, 87, 0.17)");
+      grad.addColorStop(0.55, colors.dark ? "rgba(228, 192, 144, 0.09)" : "rgba(217, 169, 120, 0.08)");
       grad.addColorStop(1, "rgba(0, 0, 0, 0)");
       hCtx.fillStyle = grad;
       hCtx.beginPath();
       hCtx.arc(cx, cy, haloRadius, 0, Math.PI * 2);
       hCtx.fill();
 
-      // Update & draw particles
       for (const p of heartParticles) {
         const active = elapsed >= p.delay;
-        const targetX = p.tx * beatScale + Math.sin(elapsed * 0.0014 + p.phase) * 1.1;
-        const targetY = p.ty * beatScale + Math.cos(elapsed * 0.0016 + p.phase) * 1.1;
+        let targetX = p.tx * beatScale + Math.sin(elapsed * 0.0014 + p.phase) * 1.1;
+        let targetY = p.ty * beatScale + Math.cos(elapsed * 0.0016 + p.phase) * 1.1;
+
+        // Soft magnetic repulsion/shimmer around pointer
+        if (pointer.x !== null && pointer.y !== null && elapsed > 1100) {
+          const dx = (cx + p.x) - pointer.x;
+          const dy = (cy + p.y) - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 62 && dist > 1) {
+            const push = (1 - dist / 62) * 16;
+            targetX += (dx / dist) * push;
+            targetY += (dy / dist) * push;
+          }
+        }
 
         if (active) {
           const spring = elapsed < 1900 ? 0.065 : 0.11;
@@ -2071,7 +2968,6 @@
         hCtx.fill();
       }
 
-      // Draw burst mini-hearts
       for (let i = miniHearts.length - 1; i >= 0; i--) {
         const mh = miniHearts[i];
         mh.x += mh.vx;
@@ -2083,7 +2979,7 @@
           miniHearts.splice(i, 1);
           continue;
         }
-        drawMiniHeart(hCtx, mh.x, mh.y, mh.size, mh.life * 0.9, mh.color);
+        drawMiniHeart(hCtx, mh.x, mh.y, mh.size, mh.life * 0.92, mh.color);
       }
 
       hCtx.globalAlpha = 1;
@@ -2099,13 +2995,35 @@
       heartRaf = requestAnimationFrame(renderHeartFrame);
     }
 
+    heartStage.addEventListener("pointermove", (e) => {
+      const rect = heartStage.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    });
+
+    heartStage.addEventListener("pointerleave", () => {
+      pointer.x = null;
+      pointer.y = null;
+    });
+
     heartStage.addEventListener("click", (e) => {
       const rect = heartStage.getBoundingClientRect();
-      spawnBurst(e.clientX - rect.left, e.clientY - rect.top, 16);
+      spawnBurst(e.clientX - rect.left, e.clientY - rect.top, 18);
+      sfxHeartSparkle();
     });
 
     document.getElementById("replayHeartBtn").addEventListener("click", () => {
       startHeartAnimation(true);
+      sfxHeartSparkle();
+    });
+
+    document.getElementById("showerBtn").addEventListener("click", (e) => {
+      spawnBurst(heartWidth * 0.5, heartHeight * 0.55, 28);
+      spawnBurst(heartWidth * 0.3, heartHeight * 0.65, 14);
+      spawnBurst(heartWidth * 0.7, heartHeight * 0.65, 14);
+      const r = e.currentTarget.getBoundingClientRect();
+      burstDomHearts(r.left + r.width / 2, r.top, 14);
+      sfxHeartSparkle();
     });
 
     window.addEventListener("themechange", () => {
