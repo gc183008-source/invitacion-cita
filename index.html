@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Una invitación especial: elige el lugar que más se te antoje, la hora que te quede mejor y déjame encargarme del resto." />
+  <meta name="theme-color" content="#FAF6F0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Una invitación para ti" />
+  <meta property="og:description" content="Elige el lugar, la hora que te quede mejor y comparte nuestra próxima cita." />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Una invitación para ti" />
+  <meta name="twitter:description" content="Elige el lugar y la hora que más te gusten para vernos." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239E3E4B'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>Una invitación para ti</title>
+  <style>
+    :root,
+    html[data-theme="light"] {
+      --bg: #FAF6F0;
+      --bg-glow-1: rgba(214, 152, 146, 0.24);
+      --bg-glow-2: rgba(201, 166, 126, 0.18);
+      --surface: rgba(255, 252, 248, 0.88);
+      --surface-solid: #FFFCF8;
+      --surface-hover: #FFFFFF;
+      --surface-soft: rgba(158, 62, 75, 0.05);
+      --border: rgba(98, 64, 56, 0.13);
+      --border-strong: rgba(158, 62, 75, 0.34);
+      --ink: #2A1D1A;
+      --ink-secondary: #5B4540;
+      --muted: #7F6760;
+      --accent: #9E3E4B;
+      --accent-hover: #83303C;
+      --accent-soft: rgba(158, 62, 75, 0.10);
+      --accent-contrast: #FFF9F6;
+      --gold: #A97E53;
+      --shadow-sm: 0 2px 10px rgba(72, 42, 34, 0.05);
+      --shadow-md: 0 14px 36px rgba(72, 42, 34, 0.09);
+      --shadow-lg: 0 24px 60px rgba(72, 42, 34, 0.12);
+      --mote-color: rgba(169, 126, 83, 0.35);
+      --mote-rose: rgba(158, 62, 75, 0.28);
+      --heart-core: #C44557;
+      --heart-mid: #E07A85;
+      --heart-gold: #D9A978;
+      --toast-bg: #2A1D1A;
+      --toast-ink: #FAF6F0;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #130F0E;
+      --bg-glow-1: rgba(176, 78, 92, 0.18);
+      --bg-glow-2: rgba(196, 152, 102, 0.11);
+      --surface: rgba(29, 22, 21, 0.84);
+      --surface-solid: #1D1615;
+      --surface-hover: #261D1C;
+      --surface-soft: rgba(217, 124, 134, 0.08);
+      --border: rgba(245, 228, 218, 0.11);
+      --border-strong: rgba(217, 124, 134, 0.42);
+      --ink: #F5ECE6;
+      --ink-secondary: #D4C1B8;
+      --muted: #A38D85;
+      --accent: #D97C86;
+      --accent-hover: #E6949D;
+      --accent-soft: rgba(217, 124, 134, 0.14);
+      --accent-contrast: #1B1211;
+      --gold: #D6B083;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.50);
+      --mote-color: rgba(214, 176, 131, 0.32);
+      --mote-rose: rgba(217, 124, 134, 0.30);
+      --heart-core: #E86B7D;
+      --heart-mid: #F4A3AC;
+      --heart-gold: #E4C090;
+      --toast-bg: #F5ECE6;
+      --toast-ink: #1D1615;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease;
+      position: relative;
+    }
+
+    .serif {
+      font-family: "Cormorant Garamond", "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+
+    /* Ambient warm lighting backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(60vmax 55vmax at 18% 15%, var(--bg-glow-1), transparent 68%),
+        radial-gradient(52vmax 50vmax at 85% 80%, var(--bg-glow-2), transparent 68%),
+        radial-gradient(40vmax 38vmax at 52% 48%, var(--surface-soft), transparent 72%);
+      transition: background 0.6s ease;
+    }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle paper grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* App shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 16px 22px;
+      background: linear-gradient(to bottom, var(--bg) 55%, transparent);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      justify-self: start;
+      transition: color 0.25s ease;
+    }
+
+    .brand:hover {
+      color: var(--accent);
+    }
+
+    .brand svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-dots.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .progress-dot {
+      height: 6px;
+      width: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    .progress-dot.active {
+      width: 24px;
+      background: var(--accent);
+    }
+
+    .progress-dot.done {
+      background: var(--gold);
+    }
+
+    .progress-dot:disabled {
+      cursor: default;
+    }
+
+    .theme-btn {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn svg {
+      width: 14px;
+      height: 14px;
+      color: var(--gold);
+    }
+
+    /* Main stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 20px 56px;
+    }
+
+    .view {
+      width: 100%;
+      max-width: 860px;
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .view.active {
+      display: block;
+      animation: viewIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .view.leaving {
+      display: block;
+      animation: viewOut 0.34s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes viewOut {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+    }
+
+    /* Staggered child reveal */
+    .view.active .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Ornamental eyebrow & rule */
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+
+    .ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 22px;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+
+    .ornament::after {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+
+    .ornament svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Typography */
+    h1.hero-title {
+      font-family: "Cormorant Garamond", "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5.8vw, 4.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.022em;
+      margin: 0 auto 22px;
+      max-width: 14ch;
+      color: var(--ink);
+    }
+
+    h1.hero-title em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    h2.step-title {
+      font-family: "Cormorant Garamond", "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+      line-height: 1.14;
+      letter-spacing: -0.018em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: clamp(0.98rem, 1.8vw, 1.1rem);
+      color: var(--ink-secondary);
+      max-width: 52ch;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: clamp(28px, 6vh, 64px) 8px 16px;
+    }
+
+    .hero-poem {
+      margin: 26px auto 34px;
+      padding: 18px 24px;
+      max-width: 46ch;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 10px 26px var(--accent-soft);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px var(--accent-soft);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-secondary);
+      border-color: var(--border);
+      padding: 13px 22px;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: #1F7A53;
+      color: #F6FBF8;
+      box-shadow: 0 10px 24px rgba(31, 122, 83, 0.22);
+    }
+
+    .btn-whatsapp:hover {
+      background: #196645;
+      transform: translateY(-2px);
+    }
+
+    html[data-theme="dark"] .btn-whatsapp {
+      background: #2B8F63;
+      color: #F5FBF8;
+    }
+
+    /* Step header */
+    .step-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    /* Places grid (symmetric 3 + 2 on desktop) */
+    .places-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .place-card {
+      flex: 1 1 230px;
+      max-width: 268px;
+      min-width: 210px;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px 20px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        background-color 0.28s ease,
+        box-shadow 0.32s ease;
+      font-family: inherit;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .place-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(220px 140px at 88% 8%, var(--accent-soft), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .place-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .place-card:hover::before {
+      opacity: 0.7;
+    }
+
+    .place-card.selected {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-md), 0 0 0 1px var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .place-card.selected::before {
+      opacity: 1;
+    }
+
+    .place-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .place-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease;
+    }
+
+    .place-card:hover .place-icon,
+    .place-card.selected .place-icon {
+      transform: scale(1.06) rotate(-3deg);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: transparent;
+    }
+
+    .place-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .place-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent-contrast);
+      background: transparent;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .place-check svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .place-card.selected .place-check {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .place-card.selected .place-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .place-body {
+      position: relative;
+      z-index: 1;
+    }
+
+    .place-mood {
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .place-name {
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .place-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Sweet reaction note */
+    .whisper-box {
+      min-height: 58px;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-soft);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-style: italic;
+      font-size: 1.03rem;
+      color: var(--ink-secondary);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .whisper-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .whisper-box svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Step actions row */
+    .step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Step 2 panel */
+    .planner-card {
+      max-width: 620px;
+      margin: 0 auto 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 34px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .chosen-summary-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .chosen-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .chosen-pill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      flex-shrink: 0;
+    }
+
+    .chosen-pill-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .chosen-pill-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .chosen-pill-name {
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 6px 16px var(--accent-soft);
+    }
+
+    .inputs-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .inputs-split {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-field,
+    .textarea-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .input-field:focus,
+    .textarea-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface-hover);
+    }
+
+    .textarea-field {
+      min-height: 78px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .time-preview {
+      font-size: 12.5px;
+      color: var(--accent);
+      min-height: 18px;
+      font-weight: 500;
+    }
+
+    /* Finale / Heart Stage */
+    .finale {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .heart-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 310px;
+      margin: 0 auto 6px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #heartCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .heart-hint {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .replay-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      background: var(--surface);
+    }
+
+    .finale-title {
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 4.8vw, 3.1rem);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .finale-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .finale-sub {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      max-width: 48ch;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    /* Editorial invitation card */
+    .invite-ticket {
+      max-width: 520px;
+      margin: 0 auto 26px;
+      padding: 10px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .invite-ticket-inner {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 26px 24px 24px;
+      text-align: center;
+    }
+
+    .ticket-eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .ticket-rows {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 480px) {
+      .ticket-rows {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .ticket-cell {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 480px) {
+      .ticket-cell {
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+        padding: 4px 10px;
+      }
+      .ticket-cell:last-child {
+        border-right: none;
+      }
+    }
+
+    .ticket-k {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .ticket-v {
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .ticket-note {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-style: italic;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+    }
+
+    .ticket-footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .finale-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--toast-bg);
+      color: var(--toast-ink);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 10px 20px 22px;
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    @media (max-width: 519px) {
+      .place-card {
+        max-width: 100%;
+        flex: 1 1 100%;
+        padding: 18px 18px;
+      }
+      .topbar {
+        padding: 14px 16px;
+      }
+      .theme-btn span {
+        display: none;
+      }
+      .theme-btn {
+        padding: 8px 10px;
+      }
+      .heart-stage {
+        height: 270px;
+      }
+      .btn {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button type="button" class="brand" id="homeBtn" aria-label="Volver al inicio">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>Una cita</span>
+      </button>
+
+      <nav class="progress-dots" id="progressDots" aria-label="Progreso de la invitación">
+        <button type="button" class="progress-dot" data-go="1" aria-label="Paso 1: Elegir lugar"></button>
+        <button type="button" class="progress-dot" data-go="2" aria-label="Paso 2: Elegir hora"></button>
+        <button type="button" class="progress-dot" data-go="3" aria-label="Paso 3: Confirmación"></button>
+      </nav>
+
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Cambiar entre modo claro y oscuro">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        <span id="themeLabel">Noche</span>
+      </button>
+    </header>
+
+    <main class="stage">
+      <!-- PORTADA -->
+      <section class="view active hero" id="view-0" aria-labelledby="hero-heading">
+        <div class="ornament reveal" style="--d: 40ms" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <p class="eyebrow reveal" style="--d: 90ms" id="heroEyebrow">Una invitación pensada para ti</p>
+        <h1 class="hero-title reveal" style="--d: 160ms" id="hero-heading">
+          Hay momentos que merecen <em>una pausa bonita.</em>
+        </h1>
+        <p class="lead reveal" style="--d: 240ms">
+          Entre tantos días que pasan rápido, quiero guardar uno contigo. No hace falta nada complicado: solo tu sonrisa, un buen lugar y el tiempo que tú elijas.
+        </p>
+        <blockquote class="hero-poem reveal" style="--d: 320ms">
+          «No es el sitio, es con quién se comparte la mesa, las risas y el café que se enfría por quedarse hablando.»
+        </blockquote>
+        <div class="reveal" style="--d: 400ms">
+          <button type="button" class="btn btn-primary" id="startBtn">
+            <span>Elegir nuestro plan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+          <p class="hero-meta">Dos pasos sencillos · Con mucho cariño</p>
+        </div>
+      </section>
+
+      <!-- PASO 1: LUGAR -->
+      <section class="view" id="view-1" aria-labelledby="step1-heading">
+        <div class="step-header">
+          <p class="eyebrow reveal" style="--d: 40ms">Paso 01 de 02</p>
+          <h2 class="step-title reveal" style="--d: 100ms" id="step1-heading">¿Dónde te gustaría ir?</h2>
+          <p class="lead reveal" style="--d: 160ms">
+            Elige el antojo o rincón que más te provoque hoy. Cualquiera es la excusa perfecta para verte.
+          </p>
+        </div>
+
+        <div class="places-grid reveal" style="--d: 220ms" id="placesGrid" role="radiogroup" aria-label="Opciones de lugar"></div>
+
+        <div class="whisper-box" id="whisperBox" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span id="whisperText">Elige un lugar para continuar</span>
+        </div>
+
+        <div class="step-actions reveal" style="--d: 280ms">
+          <button type="button" class="btn btn-ghost" id="backToHeroBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            <span>Volver</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="toStep2Btn" disabled>
+            <span>Elegir la hora</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 2: HORA -->
+      <section class="view" id="view-2" aria-labelledby="step2-heading">
+        <div class="step-header">
+          <p class="eyebrow reveal" style="--d: 40ms">Paso 02 de 02</p>
+          <h2 class="step-title reveal" style="--d: 100ms" id="step2-heading">¿Qué hora te queda mejor?</h2>
+          <p class="lead reveal" style="--d: 160ms">
+            Toca una opción rápida o ingresa la hora exacta que veas más pertinente para vernos sin prisas.
+          </p>
+        </div>
+
+        <div class="planner-card reveal" style="--d: 220ms">
+          <div class="chosen-summary-pill">
+            <div class="chosen-pill-left">
+              <div class="chosen-pill-icon" id="chosenPillIcon" aria-hidden="true"></div>
+              <div>
+                <div class="chosen-pill-label">Lugar elegido</div>
+                <div class="chosen-pill-name" id="chosenPillName">—</div>
+              </div>
+            </div>
+            <button type="button" class="link-btn" id="changePlaceBtn">Cambiar</button>
+          </div>
+
+          <div class="field-group">
+            <div class="field-head">
+              <span class="field-label">Horas sugeridas</span>
+              <span class="field-hint">Opciones temporales · puedes escribir la tuya abajo</span>
+            </div>
+            <div class="chips-row" id="timeChips"></div>
+          </div>
+
+          <div class="inputs-split">
+            <label class="input-wrap" for="customTime">
+              <span class="field-label">Tu hora ideal *</span>
+              <input type="time" id="customTime" class="input-field" required />
+              <span class="time-preview" id="timePreview"></span>
+            </label>
+
+            <label class="input-wrap" for="customDate">
+              <span class="field-label">Día <span class="field-hint">(opcional)</span></span>
+              <input type="date" id="customDate" class="input-field" />
+              <span class="time-preview" id="datePreview"></span>
+            </label>
+          </div>
+
+          <div class="field-group" style="margin-top: -10px;">
+            <div class="chips-row" id="dayQuickChips">
+              <button type="button" class="chip" data-day="Hoy">Hoy</button>
+              <button type="button" class="chip" data-day="Mañana">Mañana</button>
+              <button type="button" class="chip" data-day="Este fin de semana">Este fin de semana</button>
+            </div>
+          </div>
+
+          <label class="input-wrap" for="noteInput">
+            <span class="field-label">Algún detalle o antojo <span class="field-hint">(opcional)</span></span>
+            <textarea id="noteInput" class="textarea-field" maxlength="240" placeholder="Ej. Me encantan las glaseadas, prefiero algo helado o cualquier cosita que quieras contarme..."></textarea>
+          </label>
+        </div>
+
+        <div class="step-actions reveal" style="--d: 280ms">
+          <button type="button" class="btn btn-ghost" id="backToStep1Btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M11 18l-6-6 6-6"/>
+            </svg>
+            <span>Atrás</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="confirmBtn" disabled>
+            <span>Confirmar nuestra cita</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- PASO 3: FINAL CON CORAZÓN -->
+      <section class="view finale" id="view-3" aria-labelledby="finale-heading">
+        <div class="heart-stage reveal" style="--d: 40ms" id="heartStage" title="Toca el corazón">
+          <canvas id="heartCanvas" aria-label="Animación de partículas formando un corazón"></canvas>
+        </div>
+
+        <div class="heart-hint reveal" style="--d: 180ms">
+          <span>Toca el corazón para soltar destellos</span>
+          <button type="button" class="replay-btn" id="replayHeartBtn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            Repetir animación
+          </button>
+        </div>
+
+        <h2 class="finale-title reveal" style="--d: 260ms" id="finale-heading">
+          Entonces es un plan <em>muy especial.</em>
+        </h2>
+        <p class="finale-sub reveal" style="--d: 340ms" id="finaleSub">
+          Prometo llegar puntual, con toda mi atención y ganas de convertir un rato sencillo en uno de esos recuerdos que dan ganas de repetir.
+        </p>
+
+        <div class="invite-ticket reveal" style="--d: 420ms">
+          <div class="invite-ticket-inner">
+            <div class="ticket-eyebrow">Resumen de nuestra cita</div>
+            <div class="ticket-rows">
+              <div class="ticket-cell">
+                <div class="ticket-k">Lugar</div>
+                <div class="ticket-v" id="sumPlace">—</div>
+              </div>
+              <div class="ticket-cell">
+                <div class="ticket-k">Día</div>
+                <div class="ticket-v" id="sumDay">Por coordinar</div>
+              </div>
+              <div class="ticket-cell">
+                <div class="ticket-k">Hora</div>
+                <div class="ticket-v" id="sumTime">—</div>
+              </div>
+            </div>
+            <div class="ticket-note" id="sumNote" style="display:none;"></div>
+            <div class="ticket-footer" id="sumQuote"></div>
+          </div>
+        </div>
+
+        <div class="finale-actions reveal" style="--d: 500ms">
+          <button type="button" class="btn btn-primary" id="copyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copiar respuesta</span>
+          </button>
+          <a class="btn btn-whatsapp" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.2-4.96-4.4-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.23 1.61 1.99 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+            </svg>
+            <span>Enviar por WhatsApp</span>
+          </a>
+          <a class="btn btn-soft" id="emailBtn" href="#" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>
+            </svg>
+            <span>Enviar por correo</span>
+          </a>
+        </div>
+
+        <div class="reveal" style="--d: 560ms">
+          <button type="button" class="link-btn" id="editChoiceBtn">← Cambiar lugar u hora</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Hecho con intención · Cada detalle importa
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * ============================================================
+     *  CONFIGURACIÓN RÁPIDA (edita estos campos cuando quieras)
+     * ============================================================
+     */
+    const CONFIG = {
+      personName: "",          // Opcional: ej. "Sofía"
+      whatsappNumber: "",      // Opcional: código de país + número, sin + ni espacios (ej. "50688888888")
+      email: "",               // Opcional: correo para activar el botón "Enviar por correo"
+      defaultTheme: "light",   // "light" (marfil cálido) o "dark" (noche aterciopelada)
+      suggestedTimes: [        // Horas sugeridas temporales en formato 24h ("HH:MM")
+        "11:00",
+        "14:30",
+        "16:00",
+        "17:30",
+        "19:00",
+        "20:00",
+      ],
+    };
+
+    const PLACES = [
+      {
+        id: "krispy-kreme",
+        name: "Krispy Kreme",
+        mood: "Dulce & cálido",
+        desc: "Glaseadas tibias y una charla sin mirar el reloj.",
+        whisper: "Un plan dulce con alguien que hace todo todavía más bonito.",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.5"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M8 7.5l.5.8M15.5 7l-.4.9M17 14l-.9-.2M7 14.5l.9-.3M12 5v1"/>
+        </svg>`,
+      },
+      {
+        id: "taco-bell",
+        name: "Taco Bell",
+        mood: "Casual & alegre",
+        desc: "Antojos ricos, cero poses y risas aseguradas.",
+        whisper: "Los planes relajados siempre tienen las mejores risas.",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 16c0-5 4-9 9-9s9 4 9 9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16z"/>
+          <path d="M7 14c1.2-1.5 2.8-1.5 4 0 1.2-1.5 2.8-1.5 4 0 1-.9 2-1.2 3-.6"/>
+        </svg>`,
+      },
+      {
+        id: "starbucks",
+        name: "Starbucks",
+        mood: "Café & calma",
+        desc: "Algo tibio entre las manos para conversar bonito.",
+        whisper: "Un buen café, tu compañía y el tiempo pasando despacio.",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9h12l-1.2 10a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 9z"/>
+          <path d="M4.5 9h15M8 6.5h8a1 1 0 0 1 1 1V9H7V7.5a1 1 0 0 1 1-1zM10 3.5l.6 1M14 3.5l-.6 1"/>
+          <circle cx="12" cy="14.5" r="2"/>
+        </svg>`,
+      },
+      {
+        id: "mcdonalds",
+        name: "McDonald's",
+        mood: "Clásico & simple",
+        desc: "Papas, helado y la magia de lo espontáneo.",
+        whisper: "A veces los momentos más sencillos se vuelven nuestros favoritos.",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19V11c0-3.3 1.8-6 4-6s4 2.7 4 6v8"/>
+          <path d="M12 19v-8c0-3.3 1.8-6 4-6s4 2.7 4 6v8"/>
+          <path d="M3 19h18"/>
+        </svg>`,
+      },
+      {
+        id: "dunkin-donuts",
+        name: "Dunkin' Donuts",
+        mood: "Vibrante & dulce",
+        desc: "Café helado, donas ricas y muy buena energía.",
+        whisper: "Un toque dulce, un sorbo fresco y una cita inolvidable.",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 9h9l-1 10.5a1.5 1.5 0 0 1-1.5 1.3h-4a1.5 1.5 0 0 1-1.5-1.3L8 9z"/>
+          <path d="M7 9h11"/>
+          <path d="M12.5 9V4.5l3-1"/>
+          <path d="M10.5 14h4"/>
+        </svg>`,
+      },
+    ];
+
+    const state = {
+      step: 0,
+      placeId: null,
+      time24: "",
+      dayLabel: "",
+      dateISO: "",
+      note: "",
+    };
+
+    // Elements
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const progressDots = document.getElementById("progressDots");
+    const placesGrid = document.getElementById("placesGrid");
+    const whisperBox = document.getElementById("whisperBox");
+    const whisperText = document.getElementById("whisperText");
+    const toStep2Btn = document.getElementById("toStep2Btn");
+    const chosenPillIcon = document.getElementById("chosenPillIcon");
+    const chosenPillName = document.getElementById("chosenPillName");
+    const timeChips = document.getElementById("timeChips");
+    const customTime = document.getElementById("customTime");
+    const customDate = document.getElementById("customDate");
+    const timePreview = document.getElementById("timePreview");
+    const datePreview = document.getElementById("datePreview");
+    const dayQuickChips = document.getElementById("dayQuickChips");
+    const noteInput = document.getElementById("noteInput");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const toastEl = document.getElementById("toast");
+
+    // Personalize optional name
+    if (CONFIG.personName && CONFIG.personName.trim()) {
+      const safeName = CONFIG.personName.trim();
+      document.getElementById("heroEyebrow").textContent = `Una invitación para ${safeName}`;
+      document.getElementById("finale-heading").innerHTML = `Gracias, <em>${escapeHtml(safeName)}.</em>`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Theme management
+    function setTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        themeIcon.innerHTML = `<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>`;
+        themeLabel.textContent = "Marfil";
+      } else {
+        themeIcon.innerHTML = `<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>`;
+        themeLabel.textContent = "Noche";
+      }
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#130F0E" : "#FAF6F0");
+      window.dispatchEvent(new Event("themechange"));
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+    });
+    setTheme(CONFIG.defaultTheme === "dark" ? "dark" : "light");
+
+    // Time & date helpers
+    function formatTime12(time24) {
+      if (!time24 || !/^\d{2}:\d{2}$/.test(time24)) return "";
+      const [hStr, mStr] = time24.split(":");
+      let h = parseInt(hStr, 10);
+      const suffix = h >= 12 ? "p. m." : "a. m.";
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${suffix}`;
+    }
+
+    function formatDateEs(iso) {
+      if (!iso) return "";
+      const parts = iso.split("-").map(Number);
+      if (parts.length !== 3) return "";
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      try {
+        const formatted = d.toLocaleDateString("es-ES", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+        });
+        return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      } catch {
+        return iso;
+      }
+    }
+
+    function getSelectedPlace() {
+      return PLACES.find((p) => p.id === state.placeId) || null;
+    }
+
+    function getDayDisplay() {
+      if (state.dateISO) return formatDateEs(state.dateISO);
+      if (state.dayLabel) return state.dayLabel;
+      return "Por coordinar";
+    }
+
+    // Build place cards
+    PLACES.forEach((place) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "place-card";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", "false");
+      btn.dataset.id = place.id;
+      btn.innerHTML = `
+        <div class="place-top">
+          <div class="place-icon">${place.icon}</div>
+          <div class="place-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="place-body">
+          <div class="place-mood">${place.mood}</div>
+          <h3 class="place-name">${place.name}</h3>
+          <p class="place-desc">${place.desc}</p>
+        </div>
+      `;
+      btn.addEventListener("click", () => selectPlace(place.id));
+      placesGrid.appendChild(btn);
+    });
+
+    function selectPlace(id) {
+      state.placeId = id;
+      const place = getSelectedPlace();
+      document.querySelectorAll(".place-card").forEach((card) => {
+        const isSel = card.dataset.id === id;
+        card.classList.toggle("selected", isSel);
+        card.setAttribute("aria-checked", isSel ? "true" : "false");
+      });
+      if (place) {
+        whisperText.textContent = place.whisper;
+        whisperBox.classList.add("show");
+        toStep2Btn.disabled = false;
+      }
+      updateProgressDots();
+    }
+
+    // Build suggested time chips
+    CONFIG.suggestedTimes.forEach((t24) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip";
+      chip.dataset.time = t24;
+      chip.textContent = formatTime12(t24);
+      chip.addEventListener("click", () => {
+        state.time24 = t24;
+        customTime.value = t24;
+        syncTimeUI();
+      });
+      timeChips.appendChild(chip);
+    });
+
+    function syncTimeUI() {
+      timeChips.querySelectorAll(".chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.time === state.time24);
+      });
+      timePreview.textContent = state.time24 ? `Nos veríamos a las ${formatTime12(state.time24)}` : "";
+      confirmBtn.disabled = !(state.placeId && state.time24);
+      updateProgressDots();
+    }
+
+    customTime.addEventListener("input", () => {
+      state.time24 = customTime.value;
+      syncTimeUI();
+    });
+
+    // Day quick chips + date input
+    const today = new Date();
+    const minIso = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0"),
+    ].join("-");
+    customDate.min = minIso;
+
+    dayQuickChips.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.dataset.day;
+        if (state.dayLabel === val && !state.dateISO) {
+          state.dayLabel = "";
+        } else {
+          state.dayLabel = val;
+          state.dateISO = "";
+          customDate.value = "";
+        }
+        syncDayUI();
+      });
+    });
+
+    customDate.addEventListener("input", () => {
+      state.dateISO = customDate.value;
+      if (state.dateISO) state.dayLabel = "";
+      syncDayUI();
+    });
+
+    function syncDayUI() {
+      dayQuickChips.querySelectorAll(".chip").forEach((chip) => {
+        chip.classList.toggle("active", !state.dateISO && chip.dataset.day === state.dayLabel);
+      });
+      datePreview.textContent = state.dateISO ? formatDateEs(state.dateISO) : (state.dayLabel || "");
+    }
+
+    noteInput.addEventListener("input", () => {
+      state.note = noteInput.value.trim();
+    });
+
+    // Navigation & view transitions
+    let transitionLock = false;
+    function goToStep(nextStep) {
+      if (transitionLock || nextStep === state.step) return;
+      if (nextStep >= 2 && !state.placeId) return;
+      if (nextStep === 3 && (!state.placeId || !state.time24)) return;
+
+      transitionLock = true;
+      const currentEl = document.getElementById(`view-${state.step}`);
+      const nextEl = document.getElementById(`view-${nextStep}`);
+
+      currentEl.classList.remove("active");
+      currentEl.classList.add("leaving");
+
+      setTimeout(() => {
+        currentEl.classList.remove("leaving");
+        state.step = nextStep;
+        prepareStep(nextStep);
+        nextEl.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        updateProgressDots();
+        transitionLock = false;
+      }, 320);
+    }
+
+    function prepareStep(step) {
+      if (step === 2) {
+        const place = getSelectedPlace();
+        if (place) {
+          chosenPillIcon.innerHTML = place.icon;
+          chosenPillName.textContent = place.name;
+        }
+        syncTimeUI();
+        syncDayUI();
+      } else if (step === 3) {
+        const place = getSelectedPlace();
+        const formattedTime = formatTime12(state.time24);
+        const dayText = getDayDisplay();
+
+        document.getElementById("sumPlace").textContent = place ? place.name : "—";
+        document.getElementById("sumDay").textContent = dayText;
+        document.getElementById("sumTime").textContent = formattedTime || "—";
+        document.getElementById("sumQuote").textContent = place ? place.whisper : "";
+
+        const noteEl = document.getElementById("sumNote");
+        if (state.note) {
+          noteEl.textContent = `“${state.note}”`;
+          noteEl.style.display = "block";
+        } else {
+          noteEl.style.display = "none";
+        }
+
+        const msg = buildResponseMessage();
+        const waBase = CONFIG.whatsappNumber
+          ? `https://wa.me/${CONFIG.whatsappNumber.replace(/\D/g, "")}`
+          : "https://wa.me/";
+        document.getElementById("whatsappBtn").href = `${waBase}?text=${encodeURIComponent(msg)}`;
+
+        const emailBtn = document.getElementById("emailBtn");
+        if (CONFIG.email && CONFIG.email.trim()) {
+          const subject = `Nuestra cita en ${place ? place.name : ""}`;
+          emailBtn.href = `mailto:${encodeURIComponent(CONFIG.email.trim())}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+          emailBtn.style.display = "inline-flex";
+        } else {
+          emailBtn.style.display = "none";
+        }
+
+        // Launch luminous particle heart!
+        requestAnimationFrame(() => startHeartAnimation(true));
+      }
+    }
+
+    function updateProgressDots() {
+      progressDots.classList.toggle("visible", state.step > 0);
+      progressDots.querySelectorAll(".progress-dot").forEach((dot) => {
+        const target = parseInt(dot.dataset.go, 10);
+        dot.classList.toggle("active", target === state.step);
+        dot.classList.toggle("done", target < state.step);
+        dot.disabled = (target === 2 && !state.placeId) || (target === 3 && (!state.placeId || !state.time24));
+      });
+    }
+
+    progressDots.querySelectorAll(".progress-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const target = parseInt(dot.dataset.go, 10);
+        if (!dot.disabled) goToStep(target);
+      });
+    });
+
+    document.getElementById("homeBtn").addEventListener("click", () => goToStep(0));
+    document.getElementById("startBtn").addEventListener("click", () => goToStep(1));
+    document.getElementById("backToHeroBtn").addEventListener("click", () => goToStep(0));
+    document.getElementById("toStep2Btn").addEventListener("click", () => goToStep(2));
+    document.getElementById("changePlaceBtn").addEventListener("click", () => goToStep(1));
+    document.getElementById("backToStep1Btn").addEventListener("click", () => goToStep(1));
+    document.getElementById("confirmBtn").addEventListener("click", () => goToStep(3));
+    document.getElementById("editChoiceBtn").addEventListener("click", () => goToStep(2));
+
+    function buildResponseMessage() {
+      const place = getSelectedPlace();
+      const lines = [
+        "¡Sí a nuestra cita!",
+        `Lugar: ${place ? place.name : "—"}`,
+        `Día: ${getDayDisplay()}`,
+        `Hora: ${formatTime12(state.time24)}`,
+      ];
+      if (state.note) lines.push(`Nota: ${state.note}`);
+      return lines.join("\n");
+    }
+
+    // Copy to clipboard
+    let toastTimer = null;
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const msg = buildResponseMessage();
+      try {
+        await navigator.clipboard.writeText(msg);
+        showToast("¡Respuesta copiada! Lista para compartir");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = msg;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("¡Respuesta copiada! Lista para compartir");
+      }
+    });
+
+    /* ============================================================
+     *  AMBIENT FLOATING MOTES (soft warm background canvas)
+     * ============================================================ */
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const aCtx = ambientCanvas.getContext("2d");
+    let motes = [];
+
+    function resizeAmbient() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ambientCanvas.width = window.innerWidth * dpr;
+      ambientCanvas.height = window.innerHeight * dpr;
+      aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initMotes() {
+      const count = Math.min(44, Math.max(22, Math.floor(window.innerWidth / 34)));
+      motes = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.2 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.14 - Math.random() * 0.26,
+        phase: Math.random() * Math.PI * 2,
+        rose: Math.random() > 0.5,
+      }));
+    }
+
+    function animateAmbient(t) {
+      aCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      const cs = getComputedStyle(document.documentElement);
+      const gold = cs.getPropertyValue("--mote-color").trim();
+      const rose = cs.getPropertyValue("--mote-rose").trim();
+
+      for (const m of motes) {
+        m.x += m.vx + Math.sin(t * 0.0007 + m.phase) * 0.14;
+        m.y += m.vy;
+        if (m.y < -12) {
+          m.y = window.innerHeight + 12;
+          m.x = Math.random() * window.innerWidth;
+        }
+        if (m.x < -12) m.x = window.innerWidth + 12;
+        if (m.x > window.innerWidth + 12) m.x = -12;
+
+        const twinkle = 0.45 + 0.55 * Math.sin(t * 0.0018 + m.phase);
+        aCtx.globalAlpha = twinkle;
+        aCtx.fillStyle = m.rose ? rose : gold;
+        aCtx.beginPath();
+        aCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        aCtx.fill();
+      }
+      aCtx.globalAlpha = 1;
+      requestAnimationFrame(animateAmbient);
+    }
+
+    resizeAmbient();
+    initMotes();
+    window.addEventListener("resize", () => {
+      resizeAmbient();
+      if (state.step === 3) startHeartAnimation(false);
+    });
+    requestAnimationFrame(animateAmbient);
+
+    /* ============================================================
+     *  FINALE: LUMINOUS PARTICLE HEART CANVAS
+     * ============================================================ */
+    const heartStage = document.getElementById("heartStage");
+    const heartCanvas = document.getElementById("heartCanvas");
+    const hCtx = heartCanvas.getContext("2d");
+
+    let heartParticles = [];
+    let miniHearts = [];
+    let heartRaf = null;
+    let heartStartTime = 0;
+    let pulseBoost = 0;
+    let heartWidth = 440;
+    let heartHeight = 310;
+
+    function getHeartPoint(t, scale) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return { x: x * scale, y: y * scale };
+    }
+
+    function readHeartColors() {
+      const cs = getComputedStyle(document.documentElement);
+      return {
+        core: cs.getPropertyValue("--heart-core").trim() || "#C44557",
+        mid: cs.getPropertyValue("--heart-mid").trim() || "#E07A85",
+        gold: cs.getPropertyValue("--heart-gold").trim() || "#D9A978",
+        dark: htmlEl.getAttribute("data-theme") === "dark",
+      };
+    }
+
+    function resizeHeartCanvas() {
+      const rect = heartStage.getBoundingClientRect();
+      heartWidth = Math.max(260, rect.width || 440);
+      heartHeight = Math.max(240, rect.height || 310);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heartCanvas.width = heartWidth * dpr;
+      heartCanvas.height = heartHeight * dpr;
+      hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function buildHeartParticles(scatter) {
+      const scale = Math.min(heartWidth, heartHeight) * 0.0255;
+      const total = 440;
+      const particles = [];
+
+      for (let i = 0; i < total; i++) {
+        // Blend outline particles (65%) with soft interior glow particles (35%)
+        const isOutline = i < total * 0.65;
+        const t = (i / (isOutline ? total * 0.65 : total)) * Math.PI * 2 + (Math.random() - 0.5) * 0.06;
+        const rFactor = isOutline
+          ? 0.92 + Math.random() * 0.14
+          : Math.pow(Math.random(), 0.55) * 0.92;
+        const target = getHeartPoint(t, scale * rFactor);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = scatter ? Math.max(heartWidth, heartHeight) * (0.45 + Math.random() * 0.55) : 0;
+
+        particles.push({
+          tx: target.x,
+          ty: target.y - 6,
+          x: scatter ? Math.cos(angle) * dist : target.x,
+          y: scatter ? Math.sin(angle) * dist : target.y - 6,
+          vx: 0,
+          vy: 0,
+          size: isOutline ? 1.5 + Math.random() * 2.1 : 1.1 + Math.random() * 1.9,
+          colorKey: i % 9 === 0 ? "gold" : (i % 3 === 0 ? "mid" : "core"),
+          alpha: isOutline ? 0.68 + Math.random() * 0.32 : 0.25 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          delay: scatter ? Math.random() * 480 : 0,
+        });
+      }
+      return particles;
+    }
+
+    function drawMiniHeart(ctx, x, y, size, alpha, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(size / 14, size / 14);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, 4);
+      ctx.bezierCurveTo(0, 0, -7, -2, -7, -6);
+      ctx.bezierCurveTo(-7, -10, -1.5, -10, 0, -6.5);
+      ctx.bezierCurveTo(1.5, -10, 7, -10, 7, -6);
+      ctx.bezierCurveTo(7, -2, 0, 0, 0, 4);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function spawnBurst(originX, originY, count = 14) {
+      pulseBoost = 0.14;
+      const colors = readHeartColors();
+      const palette = [colors.core, colors.mid, colors.gold];
+      for (let i = 0; i < count; i++) {
+        const a = -Math.PI * 0.9 + Math.random() * Math.PI * 0.8 + (Math.random() - 0.5) * 1.6;
+        const speed = 1.6 + Math.random() * 3.1;
+        miniHearts.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(a) * speed,
+          vy: Math.sin(a) * speed - 1.2,
+          size: 8 + Math.random() * 11,
+          life: 1,
+          decay: 0.011 + Math.random() * 0.011,
+          color: palette[i % palette.length],
+          spin: (Math.random() - 0.5) * 0.04,
+        });
+      }
+    }
+
+    function renderHeartFrame(now) {
+      if (state.step !== 3) {
+        heartRaf = null;
+        return;
+      }
+      const elapsed = now - heartStartTime;
+      const colors = readHeartColors();
+      const cx = heartWidth / 2;
+      const cy = heartHeight / 2;
+
+      hCtx.clearRect(0, 0, heartWidth, heartHeight);
+
+      // Soft warm radial halo behind heart
+      const beatRaw = Math.sin(elapsed * 0.0038) * 0.5 + 0.5;
+      const doubleBeat = Math.pow(Math.max(0, Math.sin(elapsed * 0.0036)), 6) * 0.065
+        + Math.pow(Math.max(0, Math.sin(elapsed * 0.0036 - 0.45)), 8) * 0.04;
+      pulseBoost *= 0.92;
+      const beatScale = 1 + doubleBeat + pulseBoost;
+
+      const haloRadius = Math.min(heartWidth, heartHeight) * (0.42 + beatRaw * 0.04);
+      const grad = hCtx.createRadialGradient(cx, cy, 4, cx, cy, haloRadius);
+      grad.addColorStop(0, colors.dark ? "rgba(232, 107, 125, 0.24)" : "rgba(196, 69, 87, 0.16)");
+      grad.addColorStop(0.55, colors.dark ? "rgba(228, 192, 144, 0.08)" : "rgba(217, 169, 120, 0.07)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      hCtx.fillStyle = grad;
+      hCtx.beginPath();
+      hCtx.arc(cx, cy, haloRadius, 0, Math.PI * 2);
+      hCtx.fill();
+
+      // Update & draw particles
+      for (const p of heartParticles) {
+        const active = elapsed >= p.delay;
+        const targetX = p.tx * beatScale + Math.sin(elapsed * 0.0014 + p.phase) * 1.1;
+        const targetY = p.ty * beatScale + Math.cos(elapsed * 0.0016 + p.phase) * 1.1;
+
+        if (active) {
+          const spring = elapsed < 1900 ? 0.065 : 0.11;
+          const damp = elapsed < 1900 ? 0.80 : 0.72;
+          p.vx = (p.vx + (targetX - p.x) * spring) * damp;
+          p.vy = (p.vy + (targetY - p.y) * spring) * damp;
+          p.x += p.vx;
+          p.y += p.vy;
+        }
+
+        const shimmer = 0.76 + 0.24 * Math.sin(elapsed * 0.003 + p.phase);
+        const alpha = Math.min(1, p.alpha * shimmer * Math.min(1, Math.max(0.15, (elapsed - p.delay + 120) / 550)));
+        hCtx.globalAlpha = alpha;
+        hCtx.fillStyle = colors[p.colorKey];
+        hCtx.beginPath();
+        hCtx.arc(cx + p.x, cy + p.y, p.size * (p.colorKey === "gold" ? 1.15 : 1), 0, Math.PI * 2);
+        hCtx.fill();
+      }
+
+      // Draw burst mini-hearts
+      for (let i = miniHearts.length - 1; i >= 0; i--) {
+        const mh = miniHearts[i];
+        mh.x += mh.vx;
+        mh.y += mh.vy;
+        mh.vy += 0.045;
+        mh.vx *= 0.985;
+        mh.life -= mh.decay;
+        if (mh.life <= 0) {
+          miniHearts.splice(i, 1);
+          continue;
+        }
+        drawMiniHeart(hCtx, mh.x, mh.y, mh.size, mh.life * 0.9, mh.color);
+      }
+
+      hCtx.globalAlpha = 1;
+      heartRaf = requestAnimationFrame(renderHeartFrame);
+    }
+
+    function startHeartAnimation(scatter = true) {
+      if (heartRaf) cancelAnimationFrame(heartRaf);
+      resizeHeartCanvas();
+      heartParticles = buildHeartParticles(scatter);
+      miniHearts = [];
+      heartStartTime = performance.now();
+      heartRaf = requestAnimationFrame(renderHeartFrame);
+    }
+
+    heartStage.addEventListener("click", (e) => {
+      const rect = heartStage.getBoundingClientRect();
+      spawnBurst(e.clientX - rect.left, e.clientY - rect.top, 16);
+    });
+
+    document.getElementById("replayHeartBtn").addEventListener("click", () => {
+      startHeartAnimation(true);
+    });
+
+    window.addEventListener("themechange", () => {
+      if (state.step === 3 && !heartRaf) {
+        heartRaf = requestAnimationFrame(renderHeartFrame);
+      }
+    });
+  </script>
+</body>
+</html>
