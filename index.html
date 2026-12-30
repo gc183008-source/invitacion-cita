@@ -1461,6 +1461,52 @@
       letter-spacing: 0.04em;
     }
 
+    /* Dedication quote card (optional voice clip / browser read-aloud) */
+    .dedication-card {
+      max-width: 520px;
+      margin: 0 auto 20px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dedication-quote {
+      font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0;
+      min-height: 1.5em;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .dedication-quote.fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .dedication-caption {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .dedication-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
     .finale-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1754,6 +1800,27 @@
           Prometo llegar puntual, con toda mi atención y ganas de convertir un rato sencillo en uno de esos recuerdos que dan ganas de repetir.
         </p>
 
+        <!-- DEDICATORIA INSPIRADA EN BOLERO (VOZ DEL DISPOSITIVO O AUDIO PROPIO) -->
+        <div class="dedication-card reveal" style="--d: 340ms">
+          <span class="dedication-caption">Dedicatoria de la noche</span>
+          <blockquote class="dedication-quote" id="dedicationQuote">«Qué placer coincidir contigo esta noche.»</blockquote>
+          <div class="dedication-actions">
+            <button type="button" class="mini-action-btn ripple-host" id="speakQuoteBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+              <span id="speakQuoteLabel">Escuchar frase</span>
+            </button>
+            <button type="button" class="mini-action-btn ripple-host" id="nextQuoteBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              Otra frase
+            </button>
+          </div>
+          <audio id="voiceAudio" preload="none"></audio>
+        </div>
+
         <!-- REPRODUCTOR ROMÁNTICO (LUIS MIGUEL + MELODÍA DE PIANO) -->
         <div class="music-card reveal" id="musicCard" style="--d: 370ms">
           <div class="music-top">
@@ -1862,6 +1929,13 @@
       // - "mp3": reproduce tu archivo local/URL configurado en `songSrc`
       musicMode: "youtube",
       songSrc: "",             // Opcional: ej. "audio/luis-miguel.mp3" si agregas un MP3 propio
+      voiceClipSrc: "",        // Opcional: tu propia nota de voz grabada (ej. "audio/dedicatoria.mp3")
+      dedicationQuotes: [      // Frases románticas inspiradas en el ambiente de bolero
+        "Qué placer coincidir contigo esta noche.",
+        "Hay canciones que se sienten mejor cuando uno sabe a quién dedicárselas.",
+        "Dejemos que el reloj descanse un poco; la buena música y tú son suficiente.",
+        "Cuando el plan es bonito, la mejor parte apenas está por empezar.",
+      ],
       defaultTrackId: "por-debajo",
       tonightTimes: [          // Horas sugeridas si elige "Hoy en la noche" (24h "HH:MM")
         "18:30",
@@ -2380,6 +2454,92 @@
     syncMusicUI();
 
     /* ============================================================
+     *  DEDICATION QUOTE (CYCLING + DEVICE VOICE OR CUSTOM AUDIO)
+     * ============================================================ */
+    const dedicationQuoteEl = document.getElementById("dedicationQuote");
+    const speakQuoteBtn = document.getElementById("speakQuoteBtn");
+    const speakQuoteLabel = document.getElementById("speakQuoteLabel");
+    const nextQuoteBtn = document.getElementById("nextQuoteBtn");
+    const voiceAudio = document.getElementById("voiceAudio");
+    let quoteIndex = 0;
+    let speakingNow = false;
+
+    function getCurrentQuote() {
+      const list = CONFIG.dedicationQuotes;
+      return list[quoteIndex % list.length];
+    }
+
+    function stopDedicationVoice() {
+      speakingNow = false;
+      speakQuoteLabel.textContent = "Escuchar frase";
+      if (!voiceAudio.paused) voiceAudio.pause();
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    function speakCurrentQuote() {
+      if (speakingNow) {
+        stopDedicationVoice();
+        return;
+      }
+      if (!state.soundOn) setSound(true);
+
+      if (CONFIG.voiceClipSrc && CONFIG.voiceClipSrc.trim()) {
+        voiceAudio.src = CONFIG.voiceClipSrc.trim();
+        voiceAudio.currentTime = 0;
+        speakingNow = true;
+        speakQuoteLabel.textContent = "Detener voz";
+        voiceAudio.play().catch(() => {
+          stopDedicationVoice();
+          showToast("No se pudo reproducir el audio de dedicatoria");
+        });
+        voiceAudio.onended = () => stopDedicationVoice();
+        return;
+      }
+
+      if (!("speechSynthesis" in window)) {
+        showToast("Tu navegador no soporta lectura en voz alta");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(getCurrentQuote());
+        utter.lang = "es-MX";
+        utter.rate = 0.92;
+        utter.pitch = 0.96;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const preferred = voices.find((v) => /es[-_](MX|CR|US|419)/i.test(v.lang))
+          || voices.find((v) => /^es/i.test(v.lang));
+        if (preferred) utter.voice = preferred;
+        speakingNow = true;
+        speakQuoteLabel.textContent = "Detener voz";
+        utter.onend = () => stopDedicationVoice();
+        utter.onerror = () => stopDedicationVoice();
+        window.speechSynthesis.speak(utter);
+        showToast("Leyendo con la voz de tu dispositivo");
+      } catch {
+        stopDedicationVoice();
+        showToast("No se pudo activar la voz en este dispositivo");
+      }
+    }
+
+    speakQuoteBtn.addEventListener("click", () => {
+      speakCurrentQuote();
+    });
+
+    nextQuoteBtn.addEventListener("click", () => {
+      stopDedicationVoice();
+      sfxTap();
+      quoteIndex = (quoteIndex + 1) % CONFIG.dedicationQuotes.length;
+      dedicationQuoteEl.classList.add("fading");
+      setTimeout(() => {
+        dedicationQuoteEl.textContent = `«${getCurrentQuote()}»`;
+        dedicationQuoteEl.classList.remove("fading");
+      }, 220);
+    });
+
+    /* ============================================================
      *  GLOBAL INTERACTIVE RIPPLE + DOM HEART BURSTS
      * ============================================================ */
     document.addEventListener("pointerdown", (e) => {
@@ -2452,6 +2612,7 @@
         soundIcon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
         soundLabel.textContent = "Silencio";
         if (state.musicPlaying) stopAllMusic();
+        if (typeof stopDedicationVoice === "function") stopDedicationVoice();
       }
     }
 
