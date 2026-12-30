@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Una invitación especial: elige el lugar que más se te antoje, la hora que te quede mejor y disfruta una canción y un corazón al final." />
+  <meta name="description" content="Una invitación especial para hoy en la noche o mañana: elige el lugar que más se te antoje, la hora ideal y disfruta una canción y un corazón al final." />
   <meta name="theme-color" content="#FAF6F0" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Una invitación para ti" />
-  <meta property="og:description" content="Elige el lugar, la hora que te quede mejor y descubre la sorpresa musical al final." />
-  <meta property="og:locale" content="es_ES" />
+  <meta property="og:description" content="¿Hoy en la noche o mañana? Elige el lugar, la hora y descubre la sorpresa musical al final." />
+  <meta property="og:locale" content="es_CR" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Una invitación para ti" />
-  <meta name="twitter:description" content="Elige el lugar y la hora que más te gusten para vernos." />
+  <meta name="twitter:description" content="¿Hoy en la noche o mañana? Elige el lugar y la hora que más te gusten." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239E3E4B'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1656,13 +1656,13 @@
         </div>
       </section>
 
-      <!-- PASO 2: HORA -->
+      <!-- PASO 2: DÍA Y HORA -->
       <section class="view" id="view-2" aria-labelledby="step2-heading">
         <div class="step-header">
           <p class="eyebrow reveal" style="--d: 40ms">Paso 02 de 02</p>
-          <h2 class="step-title reveal" style="--d: 100ms" id="step2-heading">¿Qué hora te queda mejor?</h2>
+          <h2 class="step-title reveal" style="--d: 100ms" id="step2-heading">¿Cuándo y a qué hora te queda mejor?</h2>
           <p class="lead reveal" style="--d: 160ms">
-            Toca una opción rápida o ingresa la hora exacta que veas más pertinente para vernos sin prisas.
+            Elige si nos vemos hoy en la noche o mañana, y escoge o escribe la hora que veas más pertinente.
           </p>
         </div>
 
@@ -1678,35 +1678,31 @@
             <span class="change-tag">Cambiar</span>
           </button>
 
+          <div class="field-group" id="dayGroup">
+            <div class="field-head">
+              <span class="field-label">¿Qué día prefieres? *</span>
+              <span class="field-hint">Hoy en la noche o mañana</span>
+            </div>
+            <div class="chips-row" id="dayQuickChips" role="radiogroup" aria-label="Elegir día">
+              <button type="button" class="chip ripple-host" data-day="Hoy en la noche" id="chipTonight" role="radio" aria-checked="false">Hoy en la noche</button>
+              <button type="button" class="chip ripple-host" data-day="Mañana" id="chipTomorrow" role="radio" aria-checked="false">Mañana</button>
+            </div>
+            <span class="time-preview" id="datePreview"></span>
+          </div>
+
           <div class="field-group">
             <div class="field-head">
               <span class="field-label">Horas sugeridas</span>
-              <span class="field-hint">Opciones temporales · puedes escribir la tuya abajo</span>
+              <span class="field-hint" id="hoursHint">Opciones rápidas · o escribe tu hora abajo</span>
             </div>
             <div class="chips-row" id="timeChips"></div>
           </div>
 
-          <div class="inputs-split">
-            <label class="input-wrap" for="customTime">
-              <span class="field-label">Tu hora ideal *</span>
-              <input type="time" id="customTime" class="input-field" required />
-              <span class="time-preview" id="timePreview"></span>
-            </label>
-
-            <label class="input-wrap" for="customDate">
-              <span class="field-label">Día <span class="field-hint">(opcional)</span></span>
-              <input type="date" id="customDate" class="input-field" />
-              <span class="time-preview" id="datePreview"></span>
-            </label>
-          </div>
-
-          <div class="field-group" style="margin-top: -10px;">
-            <div class="chips-row" id="dayQuickChips">
-              <button type="button" class="chip ripple-host" data-day="Hoy">Hoy</button>
-              <button type="button" class="chip ripple-host" data-day="Mañana">Mañana</button>
-              <button type="button" class="chip ripple-host" data-day="Este fin de semana">Este fin de semana</button>
-            </div>
-          </div>
+          <label class="input-wrap" for="customTime">
+            <span class="field-label">Tu hora ideal *</span>
+            <input type="time" id="customTime" class="input-field" required />
+            <span class="time-preview" id="timePreview"></span>
+          </label>
 
           <label class="input-wrap" for="noteInput">
             <span class="field-label">Algún detalle o antojo <span class="field-hint">(opcional)</span></span>
@@ -1867,9 +1863,17 @@
       musicMode: "youtube",
       songSrc: "",             // Opcional: ej. "audio/luis-miguel.mp3" si agregas un MP3 propio
       defaultTrackId: "por-debajo",
-      suggestedTimes: [        // Horas sugeridas temporales en formato 24h ("HH:MM")
+      tonightTimes: [          // Horas sugeridas si elige "Hoy en la noche" (24h "HH:MM")
+        "18:30",
+        "19:00",
+        "19:30",
+        "20:00",
+        "20:30",
+        "21:00",
+      ],
+      tomorrowTimes: [         // Horas sugeridas si elige "Mañana" (24h "HH:MM")
         "11:00",
-        "14:30",
+        "14:00",
         "16:00",
         "17:30",
         "19:00",
@@ -2001,7 +2005,8 @@
     const chosenPillName = document.getElementById("chosenPillName");
     const timeChips = document.getElementById("timeChips");
     const customTime = document.getElementById("customTime");
-    const customDate = document.getElementById("customDate");
+    const dayGroup = document.getElementById("dayGroup");
+    const hoursHint = document.getElementById("hoursHint");
     const timePreview = document.getElementById("timePreview");
     const datePreview = document.getElementById("datePreview");
     const dayQuickChips = document.getElementById("dayQuickChips");
@@ -2375,7 +2380,9 @@
     }
 
     function getDayDisplay() {
-      if (state.dateISO) return formatDateEs(state.dateISO);
+      if (state.dayLabel && typeof DAY_DATES !== "undefined" && DAY_DATES[state.dayLabel]) {
+        return `${state.dayLabel} (${DAY_DATES[state.dayLabel]})`;
+      }
       if (state.dayLabel) return state.dayLabel;
       return "Por coordinar";
     }
@@ -2447,29 +2454,57 @@
     }
 
     /* ============================================================
-     *  TIME & DAY CONTROLS (STEP 2)
+     *  TIME & DAY CONTROLS (STEP 2: HOY EN LA NOCHE / MAÑANA)
      * ============================================================ */
-    CONFIG.suggestedTimes.forEach((t24) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip ripple-host";
-      chip.dataset.time = t24;
-      chip.textContent = formatTime12(t24);
-      chip.addEventListener("click", () => {
-        state.time24 = t24;
-        customTime.value = t24;
-        syncTimeUI();
-        sfxTime();
+    function formatShortDate(d) {
+      try {
+        const s = d.toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long" });
+        return s.charAt(0).toUpperCase() + s.slice(1);
+      } catch {
+        return d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+      }
+    }
+
+    const todayDate = new Date();
+    const tomorrowDate = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + 1);
+    const DAY_DATES = {
+      "Hoy en la noche": formatShortDate(todayDate),
+      "Mañana": formatShortDate(tomorrowDate),
+    };
+
+    function renderTimeChips() {
+      const list = state.dayLabel === "Hoy en la noche"
+        ? CONFIG.tonightTimes
+        : CONFIG.tomorrowTimes;
+      hoursHint.textContent = state.dayLabel === "Hoy en la noche"
+        ? "Horarios de noche · o escribe tu hora abajo"
+        : "Opciones sugeridas · o escribe tu hora abajo";
+      timeChips.innerHTML = "";
+      list.forEach((t24) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip ripple-host";
+        chip.dataset.time = t24;
+        chip.textContent = formatTime12(t24);
+        chip.classList.toggle("active", t24 === state.time24);
+        chip.addEventListener("click", () => {
+          state.time24 = t24;
+          customTime.value = t24;
+          syncTimeUI();
+          sfxTime();
+        });
+        timeChips.appendChild(chip);
       });
-      timeChips.appendChild(chip);
-    });
+    }
+
+    renderTimeChips();
 
     function syncTimeUI() {
       timeChips.querySelectorAll(".chip").forEach((chip) => {
         chip.classList.toggle("active", chip.dataset.time === state.time24);
       });
       timePreview.textContent = state.time24 ? `Nos veríamos a las ${formatTime12(state.time24)}` : "";
-      const ready = Boolean(state.placeId && state.time24);
+      const ready = Boolean(state.placeId && state.dayLabel && state.time24);
       confirmBtn.classList.toggle("is-incomplete", !ready);
       confirmBtn.setAttribute("aria-disabled", ready ? "false" : "true");
       updateProgressDots();
@@ -2480,40 +2515,26 @@
       syncTimeUI();
     });
 
-    const today = new Date();
-    customDate.min = [
-      today.getFullYear(),
-      String(today.getMonth() + 1).padStart(2, "0"),
-      String(today.getDate()).padStart(2, "0"),
-    ].join("-");
-
     dayQuickChips.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        const val = chip.dataset.day;
-        if (state.dayLabel === val && !state.dateISO) {
-          state.dayLabel = "";
-        } else {
-          state.dayLabel = val;
-          state.dateISO = "";
-          customDate.value = "";
-        }
+        state.dayLabel = chip.dataset.day;
+        state.dateISO = "";
+        renderTimeChips();
         syncDayUI();
+        syncTimeUI();
         sfxTap();
       });
     });
 
-    customDate.addEventListener("input", () => {
-      state.dateISO = customDate.value;
-      if (state.dateISO) state.dayLabel = "";
-      syncDayUI();
-      sfxTap();
-    });
-
     function syncDayUI() {
       dayQuickChips.querySelectorAll(".chip").forEach((chip) => {
-        chip.classList.toggle("active", !state.dateISO && chip.dataset.day === state.dayLabel);
+        const active = chip.dataset.day === state.dayLabel;
+        chip.classList.toggle("active", active);
+        chip.setAttribute("aria-checked", active ? "true" : "false");
       });
-      datePreview.textContent = state.dateISO ? formatDateEs(state.dateISO) : (state.dayLabel || "");
+      datePreview.textContent = state.dayLabel
+        ? `${state.dayLabel} · ${DAY_DATES[state.dayLabel] || ""}`
+        : "";
     }
 
     noteInput.addEventListener("input", () => {
@@ -2530,6 +2551,12 @@
         sfxNudge();
         showToast("Primero elige el lugar que más te guste");
         nudgeElement(placesGrid);
+        return;
+      }
+      if (nextStep === 3 && !state.dayLabel) {
+        sfxNudge();
+        showToast("Elige si nos vemos hoy en la noche o mañana");
+        nudgeElement(dayGroup);
         return;
       }
       if (nextStep === 3 && !state.time24) {
@@ -2561,7 +2588,7 @@
         updateProgressDots();
         transitionLock = false;
         if (focusTarget === "time") customTime.focus();
-        if (focusTarget === "date") customDate.focus();
+        if (focusTarget === "date") nudgeElement(dayGroup);
       }, 300);
     }
 
@@ -2657,6 +2684,13 @@
       goToStep(1);
     });
     confirmBtn.addEventListener("click", () => {
+      if (!state.dayLabel) {
+        sfxNudge();
+        showToast("Primero elige si nos vemos hoy en la noche o mañana");
+        nudgeElement(dayGroup);
+        nudgeElement(confirmBtn);
+        return;
+      }
       if (!state.time24) {
         sfxNudge();
         showToast("Elige o escribe tu hora ideal para continuar");
